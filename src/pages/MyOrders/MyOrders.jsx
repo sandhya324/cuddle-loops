@@ -1,7 +1,16 @@
+
 import { useEffect, useState } from "react";
 import { getMyOrders } from "../../api";
-import { assets } from "../../assets/assets";
 import { useNavigate } from "react-router-dom";
+
+const formatStatus = (status) => {
+  if (!status) return "Pending";
+
+  return status
+    .replaceAll("_", " ")
+    .toLowerCase()
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+};
 
 function MyOrders() {
   const navigate = useNavigate();
@@ -10,72 +19,112 @@ function MyOrders() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Navigate to the tracking page for the selected order
-  const handleTrackOrder = (orderId) => {
-    navigate(`/order-tracking/${orderId}`);
+  // Load orders
+  const loadOrders = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        throw new Error("Please login to view your orders");
+      }
+
+      const data = await getMyOrders(token);
+
+      // Get locally removed order IDs
+      const removedOrders = JSON.parse(
+        localStorage.getItem("removedOrders") || "[]"
+      );
+
+      // Hide locally removed orders
+      const visibleOrders = data.filter(
+        (order) => !removedOrders.includes(order._id)
+      );
+
+      setOrders(visibleOrders);
+    } catch (err) {
+      setError(err.message || "Unable to load orders");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Remove order without backend
+  const handleRemoveOrder = (orderId) => {
+    setOrders((currentOrders) =>
+      currentOrders.filter((order) => order._id !== orderId)
+    );
+
+    const removedOrders = JSON.parse(
+      localStorage.getItem("removedOrders") || "[]"
+    );
+
+    if (!removedOrders.includes(orderId)) {
+      localStorage.setItem(
+        "removedOrders",
+        JSON.stringify([...removedOrders, orderId])
+      );
+    }
   };
 
   useEffect(() => {
-    async function loadOrders() {
-      try {
-        const token = localStorage.getItem("token");
-
-        if (!token) {
-          throw new Error("Please login to view your orders");
-        }
-
-        const data = await getMyOrders(token);
-        setOrders(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-
     loadOrders();
   }, []);
 
-  // Loading State
+  // Loading
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center bg-[#F8F5F0]">
-        <p className="text-[#9F5B69] text-lg animate-pulse">
-          Loading your lovely orders...
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-[#B76E79] text-lg font-medium">
+          Loading your orders...
         </p>
       </div>
     );
   }
 
-  // Error State
+  // Error
   if (error) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center bg-[#F8F5F0] px-4">
-        <div className="bg-white rounded-2xl shadow-sm p-8 text-center max-w-md w-full">
-          <h2 className="text-2xl font-semibold text-[#4A3835] mb-3">
-            Oops!
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <div className="bg-white rounded-2xl shadow-sm border border-[#F5E3E6] p-8 text-center max-w-md w-full">
+          <h2 className="text-xl font-semibold text-[#7B3F4A] mb-3">
+            Unable to load orders
           </h2>
-          <p className="text-[#9F5B69]">{error}</p>
+
+          <p className="text-gray-500 mb-6">{error}</p>
+
+          <button
+            onClick={loadOrders}
+            className="bg-[#B76E79] hover:bg-[#9F5965] text-white px-6 py-2.5 rounded-full transition"
+          >
+            Retry
+          </button>
         </div>
       </div>
     );
   }
 
-  // Empty Orders State
+  // Empty orders
   if (orders.length === 0) {
     return (
-      <div className="min-h-[65vh] bg-[#F8F5F0] flex items-center justify-center px-4 py-12">
-        <div className="bg-white rounded-3xl shadow-sm border border-[#F5E3E6] max-w-lg w-full p-10 text-center">
-          <div className="text-5xl mb-5">🧶</div>
-
-          <h2 className="text-3xl font-semibold text-[#4A3835] mb-3">
-            My Orders
+      <div className="min-h-screen px-4 sm:px-6 lg:px-10 py-12">
+        <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-[#F5E3E6] p-10 text-center">
+          <h2 className="text-2xl font-semibold text-[#7B3F4A] mb-3">
+            No Orders Yet
           </h2>
 
-          <p className="text-[#9F5B69] leading-7">
-            You haven't placed any orders yet.
-            Your next little handmade treasure is waiting!
+          <p className="text-gray-500 mb-6">
+            Your orders will appear here once you place an order.
           </p>
+
+          <button
+            onClick={() => navigate("/collections")}
+            className="bg-[#B76E79] hover:bg-[#9F5965] text-white px-6 py-3 rounded-full transition"
+          >
+            Explore Collection
+          </button>
         </div>
       </div>
     );
@@ -86,124 +135,107 @@ function MyOrders() {
       <div className="max-w-5xl mx-auto">
 
         {/* Page Heading */}
-        <div className="text-center mb-12">
-          <p className="text-[#C9828F] uppercase tracking-[0.25em] text-sm mb-3">
-            Made with love
-          </p>
-
-          <h1 className="text-4xl md:text-5xl font-semibold text-[#4A3835] font-[Allura]">
+        <div className="mb-8">
+          <h1 className="text-3xl font-semibold text-[#7B3F4A]">
             My Orders
           </h1>
 
-          <p className="text-[#9F5B69] mt-3">
-            Keep track of all your lovely purchases.
+          <p className="text-gray-500 mt-2">
+            Keep track of your lovely purchases.
           </p>
-
-          <div className="w-20 h-1 bg-[#C9828F] rounded-full mx-auto mt-5"></div>
         </div>
 
-        {/* Orders List */}
-        <div className="space-y-8">
+        {/* Orders */}
+        <div className="space-y-6">
           {orders.map((order) => (
             <div
               key={order._id}
-              className="bg-white rounded-2xl shadow-sm border border-[#F5E3E6] overflow-hidden hover:shadow-md transition-shadow duration-300"
+              className="bg-[#FFF8F4] rounded-2xl shadow-sm border border-[#F5E3E6] overflow-hidden hover:shadow-md transition-shadow duration-300"
             >
-
               {/* Order Header */}
-              <div className="bg-[#F5E3E6]/60 px-5 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div className="bg-[#F5E3E6]/60 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
-                  <p className="text-sm text-[#9F5B69] mb-1">
+                  <p className="text-sm text-gray-500">
                     Order ID
                   </p>
 
-                  <h3 className="text-sm sm:text-base font-semibold text-[#4A3835] break-all">
+                  <p className="font-medium text-[#7B3F4A] break-all">
                     #{order._id}
-                  </h3>
+                  </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-sm text-[#4A3835]">
-                    {new Date(order.createdAt).toLocaleDateString()}
-                  </span>
+                <div className="sm:text-right">
+                  <p className="text-sm text-gray-500">
+                    Order Date
+                  </p>
 
-                  <span className="bg-[#C9828F]/20 text-[#9F5B69] px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">
-                    {order.orderStatus}
-                  </span>
+                  <p className="font-medium text-[#7B3F4A]">
+                    {new Date(order.createdAt).toLocaleDateString(
+                      "en-IN",
+                      {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      }
+                    )}
+                  </p>
                 </div>
               </div>
 
-              {/* Order Products */}
-              <div className="px-5 sm:px-8 py-6">
-                <h4 className="text-lg font-semibold text-[#4A3835] mb-5">
-                  Your Items
-                </h4>
+              {/* Order Details */}
+              <div className="px-6 py-5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
 
-                <div className="space-y-5">
-                  {order.items.map((item, index) => (
-                    <div
-                      key={item._id || index}
-                      className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#F5E3E6] pb-5 last:border-0 last:pb-0"
-                    >
+                  <div>
+                    <p className="text-sm text-gray-500 mb-1">
+                      Items
+                    </p>
 
-                      {/* Product Image and Details */}
-                      <div className="flex items-center gap-4">
-                        <img
-                          src={assets[item.product?.image]}
-                          alt={item.name}
-                          className="w-24 h-24 object-cover rounded-xl border border-[#F5E3E6] bg-[#FFF8F4] shrink-0"
-                        />
+                    <p className="font-medium text-[#7B3F4A]">
+                      {order.items?.reduce(
+                        (total, item) => total + item.quantity,
+                        0
+                      ) || 0}{" "}
+                      Items
+                    </p>
+                  </div>
 
-                        <div>
-                          <h5 className="text-[#4A3835] font-medium text-base">
-                            {item.name}
-                          </h5>
+                  <div>
+                    <p className="text-sm text-gray-500 mb-1">
+                      Total Amount
+                    </p>
 
-                          <p className="text-sm text-[#9F5B69] mt-2">
-                            Price: ₹{item.price}
-                          </p>
+                    <p className="font-semibold text-[#7B3F4A]">
+                      ₹{order.totalAmount}
+                    </p>
+                  </div>
 
-                          <p className="text-sm text-[#9F5B69]">
-                            Quantity: {item.quantity}
-                          </p>
-                        </div>
-                      </div>
+                  <div>
+                    <p className="text-sm text-gray-500 mb-1">
+                      Order Status
+                    </p>
 
-                      {/* Product Subtotal */}
-                      <p className="text-[#4A3835] font-semibold sm:text-right">
-                        ₹{item.price * item.quantity}
-                      </p>
-                    </div>
-                  ))}
+                    <span className="inline-block px-3 py-1 rounded-full text-sm font-medium bg-[#F5E3E6] text-[#9F5965]">
+                      {formatStatus(order.orderStatus)}
+                    </span>
+                  </div>
+
                 </div>
               </div>
 
               {/* Order Footer */}
-              <div className="bg-[#FFF8F4] border-t border-[#F5E3E6] px-5 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
-
-                {/* Order Total */}
-                <div>
-                  <p className="text-sm text-[#9F5B69]">
-                    Order Total
-                  </p>
-
-                  <p className="text-2xl font-bold text-[#4A3835] mt-1">
-                    ₹{order.totalAmount}
-                  </p>
-                </div>
-
-                {/* Track Order Button */}
+              <div className="bg-white/60 border-t border-[#F5E3E6] px-6 py-4 flex justify-end">
                 <button
-                  onClick={() => handleTrackOrder(order._id)}
-                  className="bg-[#C9828F] hover:bg-[#B84F70] text-white px-7 py-3 rounded-full text-sm font-semibold transition-all duration-300 shadow-sm"
+                  onClick={() => handleRemoveOrder(order._id)}
+                  className="px-5 py-2 rounded-full border border-[#B76E79] text-[#B76E79] hover:bg-[#B76E79] hover:text-white transition duration-300"
                 >
-                  Track Order →
+                  Remove
                 </button>
-
               </div>
             </div>
           ))}
         </div>
+
       </div>
     </div>
   );

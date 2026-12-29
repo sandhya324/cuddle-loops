@@ -24,8 +24,6 @@ import UserDashboard from "./pages/UserDashboard/UserDashboard";
 import MyOrders from "./pages/MyOrders/MyOrders";
 import Wishlist from "./pages/Wishlist/Wishlist";
 import OrderConfirmation from "./pages/OrderConfirmation/OrderConfirmation";
-import OrderTracking from "./pages/OrderTracking/OrderTracking";
-
 import Checkout from "./components/checkout/Checkout.jsx";
 import ShippingAddress from "./components/checkout/ShippingAddress.jsx";
 
@@ -37,6 +35,7 @@ import AddProduct from "./AdminPages/AddProduct/AddProduct.jsx";
 import AdminProfile from "./AdminPages/AdminProfile/AdminProfile.jsx";
 import AdminProducts from "./AdminPages/AdminProducts/AdminProducts.jsx";
 import AdminOrders from "./AdminPages/AdminOrders/AdminOrders.jsx";
+import AdminCustomers from "./AdminPages/AdminCustomers/AdminCustomers.jsx"
 import RecentlyDeleted from "./AdminPages/RecentlyDeleted/RecentlyDeleted.jsx";
 
 import ProductTest from "./ProductTest";
@@ -112,6 +111,7 @@ const AppContent = ({
           <Route path="/admin/admin-profile" element={<AdminProfile />} />
           <Route path="/admin/admin-products" element={<AdminProducts />} />
           <Route path="/admin/admin-orders" element={<AdminOrders />} />
+          <Route path="/admin/admin-customers" element={<AdminCustomers/>} />
           <Route path="/admin/recently-deleted" element={<RecentlyDeleted />} />
         </Route>
 
@@ -125,7 +125,6 @@ const AppContent = ({
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/shipping-address" element={<ShippingAddress />} />
         <Route path="/order-confirmation" element={<OrderConfirmation />} />
-        <Route path="/order-tracking/:orderId" element={<OrderTracking />} />
 
         <Route path="/test-api" element={<ProductTest />} />
       </Routes>

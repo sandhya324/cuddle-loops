@@ -1,17 +1,14 @@
 const API_URL = "http://localhost:5000";
 
-//---------- Login API -----------------
+// ---------- Login API ----------
 export async function loginUser(email, password) {
   try {
-    const response = await fetch("http://localhost:5000/api/auth/login", {
+    const response = await fetch(`${API_URL}/api/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        email,
-        password,
-      }),
+      body: JSON.stringify({ email, password }),
     });
 
     const data = await response.json();
@@ -30,20 +27,56 @@ export async function loginUser(email, password) {
   }
 }
 
+
+// ---------- Product APIs ----------
+
 // Get all products
 export async function getProducts() {
   const response = await fetch(`${API_URL}/api/products`);
+  const result = await response.json();
 
   if (!response.ok) {
-    throw new Error("Failed to fetch products");
+    throw new Error(result.message || "Failed to fetch products");
   }
-
-  const result = await response.json();
 
   return result.data;
 }
 
-// UPDATE PRODUCT
+
+// Get a single product by ID
+export async function getProductById(id) {
+  const response = await fetch(`${API_URL}/api/products/${id}`);
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to fetch product");
+  }
+
+  return result.data;
+}
+
+
+// Add product
+export async function addProduct(productData) {
+  const response = await fetch(`${API_URL}/api/products`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(productData),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to add product");
+  }
+
+  return data;
+}
+
+
+// Update product
 export async function updateProduct(id, productData) {
   const response = await fetch(`${API_URL}/api/products/${id}`, {
     method: "PUT",
@@ -62,154 +95,8 @@ export async function updateProduct(id, productData) {
   return data;
 }
 
-// Get a single product by ID
-export async function getProductById(id) {
-  const response = await fetch(`${API_URL}/api/products/${id}`);
 
-  const result = await response.json();
-
-  if (!response.ok) {
-    throw new Error(
-      result.message || "Failed to fetch product"
-    );
-  }
-
-  return result.data;
-}
-
-
-
-// New customer profile API
-
-export async function getProfile() {
-  const token = localStorage.getItem("token");
-
-  const response = await fetch(`${API_URL}/api/users/profile`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-
-  const contentType = response.headers.get("content-type");
-
-  if (!contentType || !contentType.includes("application/json")) {
-    throw new Error(
-      "Backend returned HTML instead of JSON. Check API URL and routes.",
-    );
-  }
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.message || "Failed to fetch profile");
-  }
-
-  return data.user;
-}
-
-//Customer Registration
-export async function registerUser(name, email, password) {
-  const response = await fetch(`${API_URL}/api/auth/register`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-
-    body: JSON.stringify({
-      name: name,
-      email: email,
-      password: password,
-    }),
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.message || "Registration failed");
-  }
-
-  return data;
-}
-
-//placeOrder()
-
-export const placeOrder = async (orderData) => {
-  const token = localStorage.getItem("token");
-
-  const response = await fetch(`${API_URL}/api/orders`, {
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-
-    body: JSON.stringify(orderData),
-  });
-
-  const result = await response.json();
-
-  if (!response.ok) {
-    throw new Error(result.message || "Failed to place order");
-  }
-
-  return result;
-};
-
-// My orders API
-export async function getMyOrders(token) {
-  const response = await fetch(`${API_URL}/api/orders/my-orders`, {
-    method: "GET",
-
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
-
-  // Check response type
-  const contentType = response.headers.get("content-type");
-
-  if (!contentType || !contentType.includes("application/json")) {
-    const text = await response.text();
-
-    console.error("Unexpected response:", text);
-
-    throw new Error(
-      "Backend returned HTML instead of JSON. Check the API route.",
-    );
-  }
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.message || "Failed to fetch orders");
-  }
-
-  return data.orders;
-}
-
-// Add product
-export async function addProduct(productData) {
-  const response = await fetch(`${API_URL}/api/products`, {
-    method: "POST",
-
-    headers: {
-      "Content-Type": "application/json",
-    },
-
-    body: JSON.stringify(productData),
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.message || "Failed to add product");
-  }
-
-  return data;
-}
-
-
+// Delete product (soft delete)
 export const deleteProduct = async (id) => {
   const response = await fetch(
     `${API_URL}/api/products/${id}/delete`,
@@ -231,19 +118,21 @@ export const deleteProduct = async (id) => {
 };
 
 
-
-
-
-// Soft delete
+// Soft delete alias (kept for existing imports)
 export const softDelete = async (id) => {
   const response = await fetch(
     `${API_URL}/api/products/${id}/delete`,
-    { method: "PATCH" }
+    {
+      method: "PATCH",
+    }
   );
 
   const data = await response.json();
 
-  if (!response.ok) throw new Error(data.message);
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to delete product");
+  }
+
   return data;
 };
 
@@ -264,61 +153,307 @@ export const getRecentlyDeleted = async () => {
 };
 
 
-
 // Restore product
 export const restoreProduct = async (id) => {
   const response = await fetch(
     `${API_URL}/api/products/${id}/restore`,
-    { method: "PATCH" }
-  );
-
-  const data = await response.json();
-
-  if (!response.ok) throw new Error(data.message);
-
-  return data;
-};
-
-// Permanently delete
-export const permanentlyDeleteProduct = async (id) => {
-  const response = await fetch(
-    `${API_URL}/api/products/${id}/permanent`,
-    { method: "DELETE" }
-  );
-
-  const data = await response.json();
-
-  if (!response.ok) throw new Error(data.message);
-
-  return data;
-};
-
-// Get all orders (Admin)
-export const getAllOrders = async () => {
-  const response = await axios.get(
-    `${API_URL}/admin/admin-orders`,
     {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
-      },
+      method: "PATCH",
     }
   );
 
-  return response.data;
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to restore product");
+  }
+
+  return data;
+};
+
+
+// Permanently delete product
+export const permanentlyDeleteProduct = async (id) => {
+  const response = await fetch(
+    `${API_URL}/api/products/${id}/permanent`,
+    {
+      method: "DELETE",
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to permanently delete product");
+  }
+
+  return data;
+};
+
+
+// ---------- Customer Profile API ----------
+
+export async function getProfile() {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch(`${API_URL}/api/users/profile`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const contentType = response.headers.get("content-type");
+
+  if (!contentType || !contentType.includes("application/json")) {
+    throw new Error(
+      "Backend returned HTML instead of JSON. Check API URL and routes."
+    );
+  }
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to fetch profile");
+  }
+
+  return data.user;
+}
+
+
+// ---------- Customer Registration API ----------
+
+export async function registerUser(name, email, password) {
+  const response = await fetch(`${API_URL}/api/auth/register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      name,
+      email,
+      password,
+    }),
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Registration failed");
+  }
+
+  return data;
+}
+
+
+// ---------- Customer Order APIs ----------
+
+// Place order
+export const placeOrder = async (orderData) => {
+  const token = localStorage.getItem("token");
+
+  const response = await fetch(`${API_URL}/api/orders`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(orderData),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to place order");
+  }
+
+  return result;
+};
+
+
+// Get customer's orders
+export async function getMyOrders(token) {
+  const response = await fetch(`${API_URL}/api/orders/my-orders`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const contentType = response.headers.get("content-type");
+
+  if (!contentType || !contentType.includes("application/json")) {
+    const text = await response.text();
+    console.error("Unexpected response:", text);
+
+    throw new Error(
+      "Backend returned HTML instead of JSON. Check the API route."
+    );
+  }
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to fetch orders");
+  }
+
+  return data.orders;
+}
+
+
+// ---------- Admin Order APIs ----------
+
+// Get all orders (Admin)
+export const getAllOrders = async () => {
+  try {
+    const token = localStorage.getItem("adminToken");
+
+    if (!token) {
+      throw new Error("Admin token not found. Please login again.");
+    }
+
+    const response = await fetch(
+      `${API_URL}/api/admin/admin-orders`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Failed to fetch orders");
+    }
+
+    return data;
+  } catch (error) {
+    console.error("Get all orders error:", error);
+    throw error;
+  }
 };
 
 
 // Update order status (Admin)
-export const updateOrderStatus = async (id, status) => {
-  const response = await axios.put(
-    `${API_URL}/admin/admin-orders/${id}/status`,
-    { status },
+export const updateOrderStatus = async (orderId, status) => {
+  const response = await fetch(
+    `${API_URL}/api/admin/admin-orders/${orderId}/status`,
     {
+      method: "PATCH",
       headers: {
+        "Content-Type": "application/json",
         Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+      },
+      body: JSON.stringify({ status }),
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to update order status");
+  }
+
+  return data;
+};
+
+
+// ---------- Customer API Response Helper ----------
+
+async function parseCustomerResponse(response) {
+  const contentType = response.headers.get("content-type");
+
+  if (!contentType || !contentType.includes("application/json")) {
+    const text = await response.text();
+    console.error("Unexpected customer API response:", text);
+
+    throw new Error(
+      `Expected JSON but received a non-JSON response. HTTP status: ${response.status}. Check your backend route.`
+    );
+  }
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Customer API request failed");
+  }
+
+  return data;
+}
+
+
+// ---------- Admin Customer APIs ----------
+
+// Get all customers
+export async function getAllCustomers() {
+  const token = localStorage.getItem("adminToken");
+
+  if (!token) {
+    throw new Error("Admin token not found. Please login again.");
+  }
+
+  const response = await fetch(
+    `${API_URL}/api/admin/customers`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
       },
     }
   );
 
-  return response.data;
-};
+  const data = await parseCustomerResponse(response);
+
+  return data.data;
+}
+
+
+// Get customer details
+export async function getCustomerDetails(customerId) {
+  const token = localStorage.getItem("adminToken");
+
+  if (!token) {
+    throw new Error("Admin token not found. Please login again.");
+  }
+
+  const response = await fetch(
+    `${API_URL}/api/admin/customers/${customerId}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  const data = await parseCustomerResponse(response);
+
+  return data.data;
+}
+
+
+// Update customer status
+export async function updateCustomerStatus(customerId, accountStatus) {
+  const token = localStorage.getItem("adminToken");
+
+  if (!token) {
+    throw new Error("Admin token not found. Please login again.");
+  }
+
+  const response = await fetch(
+    `${API_URL}/api/admin/customers/${customerId}/status`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ accountStatus }),
+    }
+  );
+
+  const data = await parseCustomerResponse(response);
+
+  return data.data;
+}

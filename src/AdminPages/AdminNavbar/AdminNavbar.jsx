@@ -99,7 +99,7 @@ const AdminNavbar = () => {
           </NavLink>
 
           <NavLink
-            to="/admin/customers"
+            to="/admin/admin-customers"
             className={({ isActive }) =>
               `flex items-center gap-3 px-4 py-2 rounded-xl transition-all duration-200
               ${

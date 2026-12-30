@@ -128,8 +128,8 @@ const AdminNavbar = () => {
             Reviews
           </NavLink>
 
-          <NavLink
-            to="/admin/analytics"
+          {/* <NavLink
+            to="/admin/admin-analytics"
             className={({ isActive }) =>
               `flex items-center gap-3 px-4 py-2 rounded-xl transition-all duration-200
               ${
@@ -141,7 +141,7 @@ const AdminNavbar = () => {
           >
             <IoMdAnalytics size={19} />
             Analytics
-          </NavLink>
+          </NavLink> */}
 
           <NavLink
             to="/admin/settings"

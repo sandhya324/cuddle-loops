@@ -1,166 +1,264 @@
-import { MdOutlineStarPurple500 } from "react-icons/md";
+import { useEffect, useState } from "react";
+import { FaStar, FaRegStar, FaQuoteLeft } from "react-icons/fa";
+import { getAllApprovedReviews } from "../../api";
 
-const Reviews = ({ className = "" }) => {
+const Reviews = () => {
+  const [reviews, setReviews] = useState([]);
+  const [averageRating, setAverageRating] = useState(0);
+  const [totalReviews, setTotalReviews] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetchReviews();
+  }, []);
+
+  const fetchReviews = async () => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const data = await getAllApprovedReviews();
+
+      setReviews(data.reviews || []);
+      setAverageRating(data.averageRating || 0);
+      setTotalReviews(data.totalReviews || 0);
+    } catch (err) {
+      console.error("Fetch reviews error:", err);
+      setError("Unable to load reviews. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const renderStars = (rating) =>
+    Array.from({ length: 5 }, (_, index) =>
+      index < rating ? (
+        <FaStar key={index} />
+      ) : (
+        <FaRegStar key={index} />
+      )
+    );
+
+  const formatDate = (date) => {
+    if (!date) return "";
+
+    return new Date(date).toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
   return (
-    <div className={className}>
+    <div className="min-h-screen">
 
-      {/* Heading */}
-      <div className="heading p-10 max-[600px]:p-5 text-center">
-        <h1 className="text-2xl text-[#C9828F] font-semibold">
-          ♡ Love Notes
-        </h1>
+      {/* Page Heading */}
+      <section className="max-w-6xl mx-auto px-5 pt-16 pb-10">
+        <div className="text-center">
 
-        <p className="text-[#4A3835] text-5xl max-[600px]:text-3xl py-5 font-[Allura] font-semibold">
-          Words From Our Crochet Family
-        </p>
-
-        <p className="text-sm leading-7 text-[#746966] max-w-2xl mx-auto">
-          Real reviews from real people whose hearts were touched by handmade
-          love.
-        </p>
-      </div>
-
-      {/* Reviews Cards */}
-      <div className="reviews-container flex flex-wrap justify-center gap-6 px-10 max-[600px]:px-4 pb-8">
-
-        {/* Card 1 */}
-        <div className="review-card group bg-[#F8F5F0] border border-[#EAD9D5] shadow-md rounded-2xl p-6 w-80 max-w-full min-h-64 flex flex-col transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-[#C9828F]">
-
-          <div className="flex justify-between items-center mb-3">
-            <span className="text-4xl text-[#E8C9CE] font-[Allura]">
-              “
-            </span>
-
-            <span className="star text-[#D4AF37] flex text-lg">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <MdOutlineStarPurple500 key={star} />
-              ))}
-            </span>
-          </div>
-
-          <p className="review-text text-sm leading-7 text-[#746966] flex-grow">
-            "I received my crochet blanket and I am in love! The quality is
-            amazing and the attention to detail is impressive. Thank you for
-            creating such a beautiful piece!"
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#9F5B69] mb-4">
+            Words From Our Customers
           </p>
 
-          <div className="border-t border-[#EAD9D5] mt-5 pt-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#EBD0D5] flex items-center justify-center text-[#9F5B69] font-semibold">
-              S
-            </div>
+          <h1 className="text-3xl md:text-5xl font-serif text-[#493139]">
+            Customer Reviews
+          </h1>
 
-            <div>
-              <p className="text-sm text-[#4A3835] font-semibold">
-                Sarah M.
-              </p>
-              <p className="text-xs text-[#9F5B69]">
-                Happy Customer ♡
-              </p>
-            </div>
-          </div>
-        </div>
+          <div className="w-16 h-[2px] bg-[#B0886A] mx-auto mt-5 mb-5" />
 
-        {/* Card 2 */}
-        <div className="review-card group bg-[#F8F5F0] border border-[#EAD9D5] shadow-md rounded-2xl p-6 w-80 max-w-full min-h-64 flex flex-col transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-[#C9828F]">
-
-          <div className="flex justify-between items-center mb-3">
-            <span className="text-4xl text-[#E8C9CE] font-[Allura]">
-              “
-            </span>
-
-            <span className="star text-[#D4AF37] flex text-lg">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <MdOutlineStarPurple500 key={star} />
-              ))}
-            </span>
-          </div>
-
-          <p className="review-text text-sm leading-7 text-[#746966] flex-grow">
-            "I ordered a custom crochet hat and it exceeded my expectations!
-            The craftsmanship is top-notch and the seller was very responsive
-            to my requests. I will definitely be ordering again!"
+          <p className="text-[#746966] text-sm md:text-base max-w-xl mx-auto leading-7">
+            Every handmade creation has a story. Discover the lovely
+            experiences shared by our customers.
           </p>
 
-          <div className="border-t border-[#EAD9D5] mt-5 pt-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#EBD0D5] flex items-center justify-center text-[#9F5B69] font-semibold">
-              E
-            </div>
-
-            <div>
-              <p className="text-sm text-[#4A3835] font-semibold">
-                Emily R.
-              </p>
-              <p className="text-xs text-[#9F5B69]">
-                Happy Customer ♡
-              </p>
-            </div>
-          </div>
         </div>
+      </section>
 
-        {/* Card 3 */}
-        <div className="review-card group bg-[#F8F5F0] border border-[#EAD9D5] shadow-md rounded-2xl p-6 w-80 max-w-full min-h-64 flex flex-col transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-[#C9828F]">
+      {/* Rating Summary */}
+      {!loading && !error && totalReviews > 0 && (
+        <section className="max-w-6xl mx-auto px-5 pb-12">
 
-          <div className="flex justify-between items-center mb-3">
-            <span className="text-4xl text-[#E8C9CE] font-[Allura]">
-              “
-            </span>
+          <div className="max-w-2xl mx-auto bg-white border border-[#E7D8CE] rounded-2xl px-6 py-7">
 
-            <span className="star text-[#D4AF37] flex text-lg">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <MdOutlineStarPurple500 key={star} />
-              ))}
-            </span>
-          </div>
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-5 sm:gap-10">
 
-          <p className="review-text text-sm leading-7 text-[#746966] flex-grow">
-            "I purchased a crochet scarf as a gift and it was a hit! The
-            recipient loved it and I received many compliments on the unique
-            design. Thank you for creating such beautiful pieces!"
-          </p>
+              {/* Average Rating */}
+              <div className="text-center">
+                <p className="text-5xl font-serif text-[#493139]">
+                  {Number(averageRating).toFixed(1)}
+                </p>
 
-          <div className="border-t border-[#EAD9D5] mt-5 pt-4 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#EBD0D5] flex items-center justify-center text-[#9F5B69] font-semibold">
-              J
+                <div className="flex justify-center gap-1 text-[#C49A55] text-base mt-2">
+                  {renderStars(Math.round(averageRating))}
+                </div>
+
+                <p className="text-xs text-[#9B8D86] mt-2">
+                  Average Rating
+                </p>
+              </div>
+
+              <div className="hidden sm:block w-px h-16 bg-[#E7D8CE]" />
+
+              {/* Total Reviews */}
+              <div className="text-center">
+                <p className="text-5xl font-serif text-[#493139]">
+                  {totalReviews}
+                </p>
+
+                <p className="text-sm font-medium text-[#493139] mt-3">
+                  Happy Experiences
+                </p>
+
+                <p className="text-xs text-[#9B8D86] mt-1">
+                  Published customer reviews
+                </p>
+              </div>
+
             </div>
 
-            <div>
-              <p className="text-sm text-[#4A3835] font-semibold">
-                Jessica L.
-              </p>
-              <p className="text-xs text-[#9F5B69]">
-                Happy Customer ♡
-              </p>
-            </div>
           </div>
-        </div>
+        </section>
+      )}
 
-      </div>
+      {/* Reviews Section */}
+      <section className="max-w-6xl mx-auto px-5 pb-20">
 
-      {/* Overall Rating */}
-      <div className="review-card bg-[#F8F5F0] border border-[#EAD9D5] shadow-md rounded-2xl p-6 max-[600px]:p-5 mb-10 w-96 max-w-[calc(100%-2rem)] text-center mx-auto transition-all duration-300 hover:shadow-lg">
+        {/* Section Heading */}
+        {!loading && !error && reviews.length > 0 && (
+          <div className="mb-8">
+            <h2 className="text-xl font-serif text-[#493139]">
+              What Our Customers Say
+            </h2>
 
-        <p className="text-sm text-[#C9828F] font-semibold tracking-widest uppercase">
-          Made with love
-        </p>
+            <p className="text-sm text-[#9B8D86] mt-2">
+              Genuine feedback from our handmade-loving community.
+            </p>
+          </div>
+        )}
 
-        <h1 className="text-5xl font-[Allura] font-semibold text-[#4A3835] mt-2">
-          5.0
-        </h1>
+        {/* Loading */}
+        {loading && (
+          <div className="text-center py-20">
+            <div className="w-8 h-8 border-2 border-[#E7D8CE] border-t-[#9F5B69] rounded-full animate-spin mx-auto mb-4" />
 
-        <span className="star text-[#D4AF37] flex text-xl py-3 justify-center">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <MdOutlineStarPurple500 key={star} />
-          ))}
-        </span>
+            <p className="text-sm text-[#746966]">
+              Loading customer reviews...
+            </p>
+          </div>
+        )}
 
-        <p className="text-sm leading-6 text-[#746966]">
-          Based on 500+ reviews across Instagram & WhatsApp
-        </p>
+        {/* Error */}
+        {!loading && error && (
+          <div className="max-w-md mx-auto text-center bg-white border border-[#E7D8CE] rounded-2xl px-6 py-12">
 
-        <div className="w-16 h-1 bg-[#C9828F] rounded-full mx-auto mt-5"></div>
+            <p className="text-sm text-red-600 mb-5">
+              {error}
+            </p>
 
-      </div>
+            <button
+              type="button"
+              onClick={fetchReviews}
+              className="px-7 py-3 bg-[#B0886A] text-white text-sm rounded-full hover:bg-[#8F654F] transition"
+            >
+              Try Again
+            </button>
 
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!loading && !error && reviews.length === 0 && (
+          <div className="max-w-lg mx-auto text-center bg-white border border-[#E7D8CE] rounded-2xl px-6 py-16">
+
+            <div className="flex justify-center gap-1 text-[#C49A55] text-xl mb-5">
+              {renderStars(5)}
+            </div>
+
+            <h2 className="text-2xl font-serif text-[#493139]">
+              A Little Love Is on Its Way
+            </h2>
+
+            <p className="text-sm text-[#746966] mt-3 leading-7">
+              We haven't received any approved reviews yet.
+              Customer experiences will be shared here soon.
+            </p>
+
+          </div>
+        )}
+
+        {/* Review Cards */}
+        {!loading && !error && reviews.length > 0 && (
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            {reviews.map((review) => (
+              <article
+                key={review._id}
+                className="group bg-white border border-[#E7D8CE] rounded-2xl p-6 hover:shadow-md hover:border-[#D8C0B5] transition-all duration-300 flex flex-col"
+              >
+
+                {/* Quote Icon */}
+                <div className="flex justify-between items-start mb-5">
+
+                  <div className="w-10 h-10 rounded-full bg-[#F8F0ED] flex items-center justify-center text-[#B0886A]">
+                    <FaQuoteLeft size={14} />
+                  </div>
+
+                  <span className="text-xs text-[#9B8D86]">
+                    {formatDate(review.createdAt)}
+                  </span>
+
+                </div>
+
+                {/* Stars */}
+                <div className="flex gap-1 text-[#C49A55] text-sm mb-4">
+                  {renderStars(review.rating)}
+                </div>
+
+                {/* Comment */}
+                <p className="text-sm text-[#746966] leading-7 flex-grow">
+                  "{review.comment}"
+                </p>
+
+                {/* Customer Details */}
+                <div className="border-t border-[#F0E7E1] mt-6 pt-5">
+
+                  <div className="flex items-center gap-3">
+
+                    <div className="w-10 h-10 rounded-full bg-[#F5E3E6] text-[#9F5B69] flex items-center justify-center font-serif text-lg">
+                      {(review.user?.name || "C")
+                        .charAt(0)
+                        .toUpperCase()}
+                    </div>
+
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-semibold text-[#493139] truncate">
+                        {review.user?.name || "Happy Customer"}
+                      </h3>
+
+                      <p className="text-xs text-[#9B8D86] mt-1">
+                        {review.product?.name || "Petal & Purl Product"}
+                      </p>
+                    </div>
+
+                  </div>
+
+                  {review.isVerifiedPurchase && (
+                    <span className="inline-flex items-center mt-4 text-[11px] font-medium text-[#55745C] bg-[#EEF4ED] px-3 py-1.5 rounded-full">
+                      ✓ Verified Purchase
+                    </span>
+                  )}
+
+                </div>
+
+              </article>
+            ))}
+
+          </div>
+        )}
+
+      </section>
     </div>
   );
 };

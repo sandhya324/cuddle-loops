@@ -1,6 +1,8 @@
 const API_URL = "http://localhost:5000";
+const REVIEW_API = `${API_URL}/api/reviews`;
 
 // ---------- Login API ----------
+
 export async function loginUser(email, password) {
   try {
     const response = await fetch(`${API_URL}/api/auth/login`, {
@@ -98,15 +100,12 @@ export async function updateProduct(id, productData) {
 
 // Delete product (soft delete)
 export const deleteProduct = async (id) => {
-  const response = await fetch(
-    `${API_URL}/api/products/${id}/delete`,
-    {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }
-  );
+  const response = await fetch(`${API_URL}/api/products/${id}/delete`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
 
   const data = await response.json();
 
@@ -118,14 +117,11 @@ export const deleteProduct = async (id) => {
 };
 
 
-// Soft delete alias (kept for existing imports)
+// Soft delete alias
 export const softDelete = async (id) => {
-  const response = await fetch(
-    `${API_URL}/api/products/${id}/delete`,
-    {
-      method: "PATCH",
-    }
-  );
+  const response = await fetch(`${API_URL}/api/products/${id}/delete`, {
+    method: "PATCH",
+  });
 
   const data = await response.json();
 
@@ -139,10 +135,7 @@ export const softDelete = async (id) => {
 
 // Get recently deleted products
 export const getRecentlyDeleted = async () => {
-  const response = await fetch(
-    `${API_URL}/api/products/recently-deleted`
-  );
-
+  const response = await fetch(`${API_URL}/api/products/recently-deleted`);
   const result = await response.json();
 
   if (!response.ok) {
@@ -155,12 +148,9 @@ export const getRecentlyDeleted = async () => {
 
 // Restore product
 export const restoreProduct = async (id) => {
-  const response = await fetch(
-    `${API_URL}/api/products/${id}/restore`,
-    {
-      method: "PATCH",
-    }
-  );
+  const response = await fetch(`${API_URL}/api/products/${id}/restore`, {
+    method: "PATCH",
+  });
 
   const data = await response.json();
 
@@ -174,12 +164,9 @@ export const restoreProduct = async (id) => {
 
 // Permanently delete product
 export const permanentlyDeleteProduct = async (id) => {
-  const response = await fetch(
-    `${API_URL}/api/products/${id}/permanent`,
-    {
-      method: "DELETE",
-    }
-  );
+  const response = await fetch(`${API_URL}/api/products/${id}/permanent`, {
+    method: "DELETE",
+  });
 
   const data = await response.json();
 
@@ -191,7 +178,7 @@ export const permanentlyDeleteProduct = async (id) => {
 };
 
 
-// ---------- Customer Profile API ----------
+// ---------- Customer Profile APIs ----------
 
 export async function getProfile() {
   const token = localStorage.getItem("token");
@@ -228,11 +215,7 @@ export async function registerUser(name, email, password) {
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      name,
-      email,
-      password,
-    }),
+    body: JSON.stringify({ name, email, password }),
   });
 
   const data = await response.json();
@@ -247,9 +230,13 @@ export async function registerUser(name, email, password) {
 
 // ---------- Customer Order APIs ----------
 
-// Place order
+// Place a new order
 export const placeOrder = async (orderData) => {
   const token = localStorage.getItem("token");
+
+  if (!token) {
+    throw new Error("Please login to place an order.");
+  }
 
   const response = await fetch(`${API_URL}/api/orders`, {
     method: "POST",
@@ -300,38 +287,49 @@ export async function getMyOrders(token) {
 }
 
 
+// Get a single customer order by ID
+export async function getOrderById(orderId, token) {
+  const response = await fetch(`${API_URL}/api/orders/${orderId}`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Unable to fetch order");
+  }
+
+  return data.order;
+}
+
+
 // ---------- Admin Order APIs ----------
 
 // Get all orders (Admin)
 export const getAllOrders = async () => {
-  try {
-    const token = localStorage.getItem("adminToken");
+  const token = localStorage.getItem("adminToken");
 
-    if (!token) {
-      throw new Error("Admin token not found. Please login again.");
-    }
-
-    const response = await fetch(
-      `${API_URL}/api/admin/admin-orders`,
-      {
-        method: "GET",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Failed to fetch orders");
-    }
-
-    return data;
-  } catch (error) {
-    console.error("Get all orders error:", error);
-    throw error;
+  if (!token) {
+    throw new Error("Admin token not found. Please login again.");
   }
+
+  const response = await fetch(`${API_URL}/api/admin/admin-orders`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.message || "Failed to fetch orders");
+  }
+
+  return data;
 };
 
 
@@ -393,15 +391,12 @@ export async function getAllCustomers() {
     throw new Error("Admin token not found. Please login again.");
   }
 
-  const response = await fetch(
-    `${API_URL}/api/admin/customers`,
-    {
-      method: "GET",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+  const response = await fetch(`${API_URL}/api/admin/customers`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
 
   const data = await parseCustomerResponse(response);
 
@@ -457,3 +452,170 @@ export async function updateCustomerStatus(customerId, accountStatus) {
 
   return data.data;
 }
+
+
+
+// ---------- Customer Review APIs ----------
+
+// Common helper for review API responses
+const parseReviewResponse = async (response) => {
+  const contentType = response.headers.get("content-type");
+
+  if (!contentType || !contentType.includes("application/json")) {
+    const responseText = await response.text();
+
+    console.error("Unexpected review API response:", responseText);
+
+    throw new Error(
+      `Expected JSON but received HTML or another response. HTTP status: ${response.status}. Check the backend route.`
+    );
+  }
+
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Review API request failed");
+  }
+
+  return data;
+};
+
+
+// Get approved reviews for one product
+export const getProductReviews = async (productId) => {
+  const response = await fetch(
+    `${REVIEW_API}/product/${productId}`
+  );
+
+  return await parseReviewResponse(response);
+};
+
+
+// Get all approved customer reviews
+export const getAllApprovedReviews = async () => {
+  const response = await fetch(`${REVIEW_API}/approved`);
+
+  return await parseReviewResponse(response);
+};
+
+
+// Get all reviews submitted by logged-in customer
+export const getMyReviews = async () => {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    throw new Error("Please login first.");
+  }
+
+  const response = await fetch(`${REVIEW_API}/reviews`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return await parseReviewResponse(response);
+};
+
+
+// Submit a product review
+export const submitReview = async (reviewData) => {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    throw new Error("Please login to submit a review.");
+  }
+
+  const response = await fetch(REVIEW_API, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(reviewData),
+  });
+
+  return await parseReviewResponse(response);
+};
+
+
+// Check whether customer can review a product
+export const checkReviewEligibility = async (productId) => {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    throw new Error("Please login first.");
+  }
+
+  const response = await fetch(
+    `${REVIEW_API}/eligibility/${productId}`,
+    {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  return await parseReviewResponse(response);
+};
+
+
+
+
+const ADMIN_REVIEW_API = `${REVIEW_API}/admin`;
+
+// Get all customer reviews, including pending
+export const getAllAdminReviews = async () => {
+  const token = localStorage.getItem("adminToken");
+
+  if (!token) {
+    throw new Error("Admin login required. Please login again.");
+  }
+
+  const response = await fetch(`${ADMIN_REVIEW_API}/all`, {
+    method: "GET",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return await parseReviewResponse(response);
+};
+
+// Approve or reject a review
+export const updateAdminReviewStatus = async (reviewId, status) => {
+  const token = localStorage.getItem("adminToken");
+
+  if (!token) {
+    throw new Error("Admin login required. Please login again.");
+  }
+
+  const response = await fetch(`${ADMIN_REVIEW_API}/${reviewId}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ status }),
+  });
+
+  return await parseReviewResponse(response);
+};
+
+// Delete a review
+export const deleteAdminReview = async (reviewId) => {
+  const token = localStorage.getItem("adminToken");
+
+  if (!token) {
+    throw new Error("Admin login required. Please login again.");
+  }
+
+  const response = await fetch(`${ADMIN_REVIEW_API}/${reviewId}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return await parseReviewResponse(response);
+};

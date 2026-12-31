@@ -1,4 +1,3 @@
-import "./Navbar.css";
 import { Link, NavLink, useNavigate} from "react-router-dom";
 import { useState } from "react";
 
@@ -45,10 +44,10 @@ const Navbar = ({ setShowLogin, setLoginState }) => {
 
           <div className="logo-text">
             <h5 className="text-xl max-[1276px]:text-lg font-semibold text-[#4A3835] leading-tight max-[355px]:text-sm">
-              Petal & Purl
+              CuddleLoops
             </h5>
             <p className="text-[11px] max-[1276px]:text-[9px] tracking-[2px] text-[#9F5B69] font-medium mt-1 max-[355px]:text-[7px]">
-              LITTLE THINGS, LOVINGLY LOOPED.
+              Little Loops, Lots of Love ♡
             </p>
           </div>
         </div>

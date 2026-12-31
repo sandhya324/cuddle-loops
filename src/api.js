@@ -178,6 +178,60 @@ export const permanentlyDeleteProduct = async (id) => {
 };
 
 
+
+// ---------- Admin Inventory APIs ----------
+
+export const getInventory = async () => {
+  const token = localStorage.getItem("adminToken");
+
+  if (!token) {
+    throw new Error("Admin login required. Please login again.");
+  }
+
+  const response = await fetch(`${API_URL}/api/products/inventory`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to fetch inventory");
+  }
+
+  return result;
+};
+
+export const updateProductStock = async (productId, adjustment) => {
+  const token = localStorage.getItem("adminToken");
+
+  if (!token) {
+    throw new Error("Admin login required. Please login again.");
+  }
+
+  const response = await fetch(
+    `${API_URL}/api/products/${productId}/stock`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ adjustment }),
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to update stock");
+  }
+
+  return result;
+};
+
+
 // ---------- Customer Profile APIs ----------
 
 export async function getProfile() {

@@ -1,7 +1,7 @@
-
 import { useNavigate } from "react-router-dom";
 import { MdAdd, MdEdit, MdDelete } from "react-icons/md";
 import { useState, useEffect } from "react";
+
 import {
   getProducts,
   addProduct,
@@ -80,7 +80,7 @@ const AdminProducts = () => {
     setShowModal(true);
   };
 
-  // Open Edit Product Modal with existing details
+  // Open Edit Product Modal
   const handleEditClick = (selectedProduct) => {
     setModalMode("edit");
     setEditingId(selectedProduct._id);
@@ -161,7 +161,6 @@ const AdminProducts = () => {
       setProduct({ ...emptyProduct });
       setEditingId(null);
 
-      // Refresh table with latest MongoDB data
       await fetchAllProducts();
 
     } catch (err) {
@@ -199,47 +198,96 @@ const AdminProducts = () => {
     "w-full px-4 py-3 rounded-lg border border-[#E8C7CE] bg-[#FFFCFA] text-[#4A3835] placeholder:text-[#B99A9D] outline-none transition focus:border-[#C9828F] focus:ring-2 focus:ring-[#F5E3E6]";
 
   return (
-    <div className="ml-70 m-6">
+    <div
+      className="
+        min-h-screen
+        ml-64 px-10 py-10
 
-      {/* Page Heading */}
-      <div className="flex items-center justify-between flex-wrap gap-4">
+        max-lg:ml-20
+        max-lg:px-6
 
+        max-sm:ml-[68px]
+        max-sm:px-3
+        max-sm:py-6
+      "
+    >
+
+      {/* PAGE HEADING */}
+      <div className="
+        flex items-center justify-between
+        flex-wrap gap-4 mb-6
+
+        max-md:flex-col
+        max-md:items-start
+      ">
         <div>
-          <h4 className="text-2xl text-[#9F5B69] font-semibold">
+          <h1 className="
+            text-2xl md:text-3xl
+            text-[#9F5B69] font-semibold
+            max-sm:text-2xl
+          ">
             All Products
-          </h4>
+          </h1>
 
           <p className="text-sm text-gray-500 mt-1">
             Manage your store products here.
           </p>
         </div>
 
-        <div className="flex gap-2">
+        {/* ACTION BUTTONS */}
+        <div className="
+          flex gap-3 flex-wrap
 
-          {/* Recently Deleted */}
+          max-sm:w-full
+          max-sm:flex-col
+        ">
+
           <button
             onClick={() => navigate("/admin/recently-deleted")}
-            className="flex gap-1 items-center bg-[#FFF8F4] p-2 rounded-xl border border-[#F1E1DB] shadow-sm hover:shadow-lg transition-all duration-300"
+            className="
+              flex gap-2 items-center justify-center
+              bg-[#FFF8F4] px-4 py-2.5
+              rounded-xl border border-[#F1E1DB]
+              shadow-sm hover:shadow-lg
+              transition-all duration-300
+              text-[#9F5B69] text-sm font-medium
+
+              max-sm:w-full
+            "
           >
-            <Trash2 size={20} className="text-[#9F5B69]" />
+            <Trash2 size={19} />
             Recently Deleted
           </button>
 
-          {/* Add Product */}
           <button
             onClick={handleAddClick}
-            className="flex gap-1 items-center bg-[#FFF8F4] p-2 rounded-xl border border-[#F1E1DB] shadow-sm hover:shadow-lg transition-all duration-300"
+            className="
+              flex gap-2 items-center justify-center
+              bg-[#FFF8F4] px-4 py-2.5
+              rounded-xl border border-[#F1E1DB]
+              shadow-sm hover:shadow-lg
+              transition-all duration-300
+              text-[#9F5B69] text-sm font-medium
+
+              max-sm:w-full
+            "
           >
-            <MdAdd size={20} className="text-[#9F5B69]" />
+            <MdAdd size={20} />
             Add New Product
           </button>
 
         </div>
       </div>
 
-      {/* Success Message */}
+      {/* SUCCESS MESSAGE */}
       {message && (
-        <div className="mt-4 p-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm flex justify-between">
+        <div className="
+          mt-4 p-3 bg-green-50
+          border border-green-200
+          text-green-700 rounded-lg
+          text-sm flex justify-between
+          items-center gap-3
+        ">
           {message}
 
           <button onClick={() => setMessage("")}>
@@ -248,8 +296,12 @@ const AdminProducts = () => {
         </div>
       )}
 
-      {/* Products Table */}
-      <div className="mt-6 bg-white rounded-xl border border-[#F1E1DB] overflow-x-auto">
+      {/* PRODUCTS TABLE */}
+      <div className="
+        mt-6 bg-white rounded-xl
+        border border-[#F1E1DB]
+        overflow-hidden shadow-sm
+      ">
 
         {loading && (
           <p className="text-[#9F5B69] text-center py-10">
@@ -270,100 +322,118 @@ const AdminProducts = () => {
         )}
 
         {!loading && !error && products.length > 0 && (
-          <table className="w-full text-left">
-
-            <thead className="bg-[#FFF8F4] text-[#9F5B69]">
-              <tr>
-                <th className="p-4">Product</th>
-                <th className="p-4">Category</th>
-                <th className="p-4">Price</th>
-                <th className="p-4">Stock</th>
-                <th className="p-4">Actions</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {products.map((item) => (
-                <tr
-                  key={item._id}
-                  className="border-t border-[#F1E1DB] hover:bg-[#FFFAF8]"
-                >
-
-                  <td className="p-4 font-medium text-gray-700">
-                    <div className="flex gap-2 items-center">
-                      <img
-                        src={assets[item.image]}
-                        alt={item.name}
-                        className="w-10 h-10 shrink-0 object-cover border border-[#F1E1DB] rounded"
-                      />
-
-                      {item.name}
-                    </div>
-                  </td>
-
-                  <td className="p-4 text-gray-600">
-                    {item.category}
-                  </td>
-
-                  <td className="p-4 text-gray-700">
-                    ₹{item.price}
-                  </td>
-
-                  <td className="p-4 text-gray-600">
-                    {item.stock}
-                  </td>
-
-                  <td className="p-4">
-                    <div className="flex gap-3">
-
-                      {/* Edit Button */}
-                      <button
-                        title="Edit product"
-                        onClick={() => handleEditClick(item)}
-                        className="text-gray-500 hover:text-blue-700"
-                      >
-                        <MdEdit size={20} />
-                      </button>
-
-                      {/* Delete Button */}
-                      <button
-                        onClick={() => handleDelete(item._id)}
-                        title="Delete product"
-                        className="text-gray-400 hover:text-red-700"
-                      >
-                        <MdDelete size={20} />
-                      </button>
-
-                    </div>
-                  </td>
-
+          <div className="overflow-x-auto w-full">
+            <table className="
+              w-full min-w-[650px]
+              text-left
+            ">
+              <thead className="bg-[#FFF8F4] text-[#9F5B69]">
+                <tr>
+                  <th className="p-4">Product</th>
+                  <th className="p-4">Category</th>
+                  <th className="p-4">Price</th>
+                  <th className="p-4">Stock</th>
+                  <th className="p-4">Actions</th>
                 </tr>
-              ))}
-            </tbody>
+              </thead>
 
-          </table>
+              <tbody>
+                {products.map((item) => (
+                  <tr
+                    key={item._id}
+                    className="
+                      border-t border-[#F1E1DB]
+                      hover:bg-[#FFFAF8]
+                    "
+                  >
+                    <td className="p-4 font-medium text-gray-700">
+                      <div className="flex gap-3 items-center min-w-[180px]">
+                        <img
+                          src={assets[item.image]}
+                          alt={item.name}
+                          className="
+                            w-12 h-12 shrink-0
+                            object-cover border
+                            border-[#F1E1DB] rounded-lg
+                          "
+                        />
+
+                        <span>{item.name}</span>
+                      </div>
+                    </td>
+
+                    <td className="p-4 text-gray-600">
+                      {item.category}
+                    </td>
+
+                    <td className="p-4 text-gray-700 whitespace-nowrap">
+                      ₹{item.price}
+                    </td>
+
+                    <td className="p-4 text-gray-600">
+                      {item.stock}
+                    </td>
+
+                    <td className="p-4">
+                      <div className="flex gap-4">
+                        <button
+                          title="Edit product"
+                          onClick={() => handleEditClick(item)}
+                          className="text-gray-500 hover:text-blue-700"
+                        >
+                          <MdEdit size={20} />
+                        </button>
+
+                        <button
+                          onClick={() => handleDelete(item._id)}
+                          title="Delete product"
+                          className="text-gray-400 hover:text-red-700"
+                        >
+                          <MdDelete size={20} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
-
       </div>
 
       {/* ADD / EDIT PRODUCT MODAL */}
       {showModal && (
         <div
-          className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4"
+          className="
+            fixed inset-0 z-[60]
+            bg-black/40
+            flex items-center justify-center
+            p-3 sm:p-4
+          "
           onClick={(e) => {
             if (e.target === e.currentTarget) {
               closeModal();
             }
           }}
         >
+          <div className="
+            bg-white w-full max-w-3xl
+            max-h-[92vh] overflow-y-auto
+            rounded-2xl shadow-xl
+          ">
 
-          <div className="bg-white w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl">
-
-            {/* Modal Header */}
-            <div className="sticky top-0 z-10 bg-white flex justify-between items-center px-6 py-5 border-b border-[#F5E3E6]">
-
+            {/* MODAL HEADER */}
+            <div className="
+              sticky top-0 z-10 bg-white
+              flex justify-between items-center
+              gap-3 px-5 sm:px-6 py-5
+              border-b border-[#F5E3E6]
+            ">
               <div>
-                <h2 className="text-2xl font-semibold text-[#9F777D]">
+                <h2 className="
+                  text-xl sm:text-2xl
+                  font-semibold text-[#9F777D]
+                ">
                   {modalMode === "add"
                     ? "Add New Product"
                     : "Edit Product"}
@@ -380,17 +450,16 @@ const AdminProducts = () => {
                 type="button"
                 onClick={closeModal}
                 disabled={saving}
-                className="text-gray-500 hover:text-red-500"
+                className="text-gray-500 hover:text-red-500 shrink-0"
               >
                 <X size={25} />
               </button>
-
             </div>
 
-            {/* Modal Form */}
+            {/* MODAL FORM */}
             <form
               onSubmit={handleSubmit}
-              className="p-6 sm:p-8 space-y-6"
+              className="p-5 sm:p-8 space-y-6"
             >
 
               {/* Product Name */}
@@ -412,7 +481,6 @@ const AdminProducts = () => {
 
               {/* Price and Stock */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-
                 <div>
                   <label className="block text-sm font-medium text-[#4A3835] mb-2">
                     Price (₹) *
@@ -447,7 +515,6 @@ const AdminProducts = () => {
                     className={inputStyle}
                   />
                 </div>
-
               </div>
 
               {/* Category */}
@@ -499,8 +566,11 @@ const AdminProducts = () => {
                     No product images found in assets.js.
                   </p>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 max-h-64 overflow-y-auto p-1">
-
+                  <div className="
+                    grid grid-cols-2
+                    sm:grid-cols-3 md:grid-cols-4
+                    gap-4 max-h-64 overflow-y-auto p-1
+                  ">
                     {productImages.map((img) => (
                       <button
                         type="button"
@@ -523,13 +593,17 @@ const AdminProducts = () => {
                         </p>
 
                         {product.image === img.name && (
-                          <span className="absolute top-1 right-1 bg-[#B84F70] text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">
+                          <span className="
+                            absolute top-1 right-1
+                            bg-[#B84F70] text-white
+                            rounded-full w-5 h-5
+                            text-xs flex items-center justify-center
+                          ">
                             ✓
                           </span>
                         )}
                       </button>
                     ))}
-
                   </div>
                 )}
 
@@ -543,7 +617,10 @@ const AdminProducts = () => {
                     <img
                       src={assets[product.image]}
                       alt="Selected product"
-                      className="w-36 h-36 object-cover rounded-xl border border-[#E8C7CE]"
+                      className="
+                        w-36 h-36 object-cover
+                        rounded-xl border border-[#E8C7CE]
+                      "
                     />
 
                     <p className="text-xs text-[#9F777D] mt-2">
@@ -555,35 +632,49 @@ const AdminProducts = () => {
 
               {/* Error Message */}
               {formError && (
-                <div className="bg-red-50 border border-red-200 text-red-600 rounded-lg p-3 text-sm">
+                <div className="
+                  bg-red-50 border border-red-200
+                  text-red-600 rounded-lg p-3 text-sm
+                ">
                   {formError}
                 </div>
               )}
 
               {/* Form Buttons */}
               <div className="flex flex-col sm:flex-row gap-4">
-
                 <button
                   type="submit"
                   disabled={saving || productImages.length === 0}
-                  className="flex-1 bg-[#B84F70] hover:bg-[#9F3F5D] text-white font-medium py-3.5 rounded-lg transition duration-300 shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="
+                    flex-1 bg-[#B84F70]
+                    hover:bg-[#9F3F5D]
+                    text-white font-medium
+                    py-3.5 rounded-lg
+                    transition duration-300 shadow-sm
+                    disabled:opacity-60
+                    disabled:cursor-not-allowed
+                  "
                 >
                   {saving
                     ? "Saving..."
                     : modalMode === "add"
-                    ? "+ Add Product"
-                    : "Save Changes"}
+                      ? "+ Add Product"
+                      : "Save Changes"}
                 </button>
 
                 <button
                   type="button"
                   onClick={closeModal}
                   disabled={saving}
-                  className="flex-1 border border-[#E8C7CE] text-[#9F777D] hover:bg-[#FFF5F6] font-medium py-3.5 rounded-lg transition duration-300"
+                  className="
+                    flex-1 border border-[#E8C7CE]
+                    text-[#9F777D] hover:bg-[#FFF5F6]
+                    font-medium py-3.5 rounded-lg
+                    transition duration-300
+                  "
                 >
                   Cancel
                 </button>
-
               </div>
 
               <p className="text-center text-xs text-[#A88B8E]">
@@ -594,7 +685,6 @@ const AdminProducts = () => {
           </div>
         </div>
       )}
-
     </div>
   );
 };

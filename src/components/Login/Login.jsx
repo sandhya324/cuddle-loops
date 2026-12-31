@@ -49,8 +49,6 @@ const Login = ({
         setMessage(data.message || "Registration successful!");
 
         resetForm();
-
-        // Switch to login so the user can sign in
         setLoginState("login");
 
         return;
@@ -77,10 +75,10 @@ const Login = ({
       // Close popup
       setShowLogin(false);
 
-      // Continue the original action
+      // Continue original action
       const actionContinued = onLoginSuccess?.();
 
-      // If there was no pending action, open dashboard
+      // Open dashboard if no pending action
       if (!actionContinued) {
         navigate("/user-dashboard");
       }
@@ -94,33 +92,52 @@ const Login = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-[#4A3835]/50 flex items-center justify-center z-50">
-      <div className="bg-[#F8F5F0] w-fit h-fit rounded-lg shadow-md p-10 mx-auto my-2 left-0 right-0 absolute z-50 max-[824px]:w-80 max-[824px]:p-5">
+    <div className="fixed inset-0 bg-[#6B4B50]/50 backdrop-blur-sm flex items-center justify-center z-50 p-3 overflow-y-auto">
 
-        {/* Close button */}
+      {/* Login / Register Popup */}
+
+      <div className="relative bg-[#FFF9F6] w-[420px] max-w-full max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl p-7 mx-auto border border-[#F0D6DE] max-[824px]:w-[350px] max-[824px]:p-5 max-[400px]:w-full max-[400px]:p-4">
+
+        {/* Close Button */}
+
         <button
           type="button"
           onClick={handleClose}
-          className="absolute top-4 right-5 text-2xl"
+          aria-label="Close login popup"
+          className="absolute top-3 right-4 text-2xl text-[#9F5B69] hover:text-[#C9828F] transition"
         >
           &times;
         </button>
 
-        <h1 className="text-[#4A3835] font-semibold cursive text-4xl font-[Allura] text-center">
-          Petal & Purl
+        {/* Brand Name */}
+
+        <h1 className="text-[#C9828F] font-semibold cursive text-3xl font-[Allura] text-center">
+          CuddleLoops ♡
         </h1>
+
+        <p className="text-[#9F5B69] text-[10px] tracking-[2px] text-center mt-1 mb-3">
+          LITTLE LOOPS, LOTS OF LOVE.
+        </p>
 
         <div className="login-container">
 
-          <p className="text-[#C9828F] text-lg pb-4 text-center max-[824px]:pb-2">
+          {/* Welcome Message */}
+
+          <p className="text-[#C9828F] text-base pb-2 text-center">
             {currState === "login"
-              ? "Welcome back!"
-              : "Create an account"}
+              ? "Welcome back, lovely! ♡"
+              : "Join our little handmade world!"}
           </p>
 
-          <h1 className="text-[#4A3835] text-2xl font-bold mb-4 border-b-2 border-[#BFAEA5] p-2">
-            {currState === "login" ? "Login" : "Register"}
+          {/* Form Heading */}
+
+          <h1 className="text-[#4A3835] text-xl font-bold mb-3 border-b-2 border-[#EBCBD4] p-1">
+            {currState === "login"
+              ? "Login to Your Account"
+              : "Create Your Account"}
           </h1>
+
+          {/* Form */}
 
           <form
             onSubmit={handleSubmit}
@@ -128,11 +145,16 @@ const Login = ({
             autoComplete={currState === "register" ? "off" : "on"}
           >
 
-            {/* Name field */}
+            {/* Name Field */}
+
             {currState === "register" && (
-              <div className="user-input flex flex-col mb-4">
-                <label htmlFor="name" className="text-[#4A3835]">
-                  Name:
+              <div className="user-input flex flex-col mb-2">
+
+                <label
+                  htmlFor="name"
+                  className="text-[#4A3835] text-sm mb-1"
+                >
+                  Your Name
                 </label>
 
                 <input
@@ -140,18 +162,25 @@ const Login = ({
                   id="name"
                   name="name"
                   autoComplete="name"
+                  placeholder="Enter your name"
                   onChange={(e) => setName(e.target.value)}
                   value={name}
                   required
-                  className="bg-[#F1E8DF] p-1 rounded-sm"
+                  className="bg-[#F9E9EE] p-1.5 rounded-lg border border-[#EBCBD4] outline-none focus:border-[#C9828F] transition text-sm"
                 />
+
               </div>
             )}
 
-            {/* Email field */}
-            <div className="user-input flex flex-col mb-4">
-              <label htmlFor="email" className="text-[#4A3835]">
-                Email:
+            {/* Email Field */}
+
+            <div className="user-input flex flex-col mb-2">
+
+              <label
+                htmlFor="email"
+                className="text-[#4A3835] text-sm mb-1"
+              >
+                Email Address
               </label>
 
               <input
@@ -161,17 +190,24 @@ const Login = ({
                 autoComplete={
                   currState === "register" ? "off" : "username"
                 }
+                placeholder="Enter your email"
                 onChange={(e) => setEmail(e.target.value)}
                 value={email}
                 required
-                className="bg-[#F1E8DF] p-1 rounded-sm"
+                className="bg-[#F9E9EE] p-1.5 rounded-lg border border-[#EBCBD4] outline-none focus:border-[#C9828F] transition text-sm"
               />
+
             </div>
 
-            {/* Password field */}
-            <div className="user-input flex flex-col mb-4">
-              <label htmlFor="password" className="text-[#4A3835]">
-                Password:
+            {/* Password Field */}
+
+            <div className="user-input flex flex-col mb-2">
+
+              <label
+                htmlFor="password"
+                className="text-[#4A3835] text-sm mb-1"
+              >
+                Password
               </label>
 
               <input
@@ -183,79 +219,109 @@ const Login = ({
                     ? "new-password"
                     : "current-password"
                 }
+                placeholder="Enter your password"
                 onChange={(e) => setPassword(e.target.value)}
                 value={password}
                 required
-                className="bg-[#F1E8DF] p-1 rounded-sm"
+                className="bg-[#F9E9EE] p-1.5 rounded-lg border border-[#EBCBD4] outline-none focus:border-[#C9828F] transition text-sm"
               />
+
             </div>
 
-            {/* Submit button */}
+            {/* Submit Button */}
+
             <button
-              className="bg-[#B0886A] text-white mx-2 rounded-full px-6 py-1.5 hover:bg-[#9F5B69] transition-transform duration-300 ease-out hover:-translate-y-1 border border-[#BFAEA5] disabled:opacity-60"
+              className="bg-[#C9828F] text-white mx-2 rounded-full px-6 py-2 mt-3 text-sm font-semibold hover:bg-[#9F5B69] transition-all duration-300 hover:-translate-y-1 border border-[#D8A6B2] disabled:opacity-60 disabled:cursor-not-allowed"
               type="submit"
               disabled={loading}
             >
               {loading
                 ? "Please wait..."
                 : currState === "login"
-                  ? "Login"
-                  : "Register"}
+                  ? "Login ♡"
+                  : "Create Account ♡"}
             </button>
+
           </form>
 
           {/* Message */}
+
           {message && (
-            <p className="text-[#9F5B69] text-sm text-center mt-3">
+            <p
+              role="status"
+              className="text-[#9F5B69] text-sm text-center mt-2"
+            >
               {message}
             </p>
           )}
 
-          {/* Registration condition */}
-          {currState === "register" && (
-            <div className="login-condition flex flex-row gap-2 py-2 text-[#C9828F] items-center">
-              <input type="checkbox" required />
+          {/* Registration Terms */}
 
-              <p>
-                By continuing, I agree to the terms of use & privacy policy.
-              </p>
+          {currState === "register" && (
+            <div className="login-condition flex flex-row gap-2 py-2 text-[#9F5B69] items-start text-xs">
+
+              <input
+                type="checkbox"
+                id="terms"
+                required
+                className="mt-1 accent-[#C9828F] shrink-0"
+              />
+
+              <label htmlFor="terms">
+                By continuing, I agree to the terms of use and privacy policy.
+              </label>
+
             </div>
           )}
 
-          {/* Switch login/register */}
-          <div className="statement py-2 text-[#9F5B69]">
+          {/* Switch Login / Register */}
+
+          <div className="statement py-2 text-[#9F5B69] text-sm">
 
             {currState === "login" ? (
+
               <p>
-                Create a new account?{" "}
+                New to CuddleLoops?{" "}
+
                 <span
                   onClick={() => {
                     resetForm();
                     setMessage("");
                     setLoginState("register");
                   }}
-                  className="cursor-pointer hover:text-[#493139]"
+                  className="cursor-pointer font-semibold hover:text-[#493139] underline underline-offset-2"
                 >
-                  Register here
+                  Create an account
                 </span>
               </p>
+
             ) : (
+
               <p>
-                Already have an account?{" "}
+                Already part of our little world?{" "}
+
                 <span
                   onClick={() => {
                     resetForm();
                     setMessage("");
                     setLoginState("login");
                   }}
-                  className="cursor-pointer hover:text-[#493139]"
+                  className="cursor-pointer font-semibold hover:text-[#493139] underline underline-offset-2"
                 >
                   Login here
                 </span>
               </p>
+
             )}
 
           </div>
+
+          {/* Bottom Message */}
+
+          <p className="text-center text-[11px] text-[#B0888E] mt-1">
+            Made with love, just for you. ♡
+          </p>
+
         </div>
       </div>
     </div>

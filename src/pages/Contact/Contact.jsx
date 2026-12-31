@@ -1,11 +1,10 @@
 import { useState } from "react";
-import {Link} from 'react-router-dom';
+import { Link } from "react-router-dom";
 
 import { assets } from "../../assets/assets";
 import { IoIosSend } from "react-icons/io";
 
-import { FaInstagram } from "react-icons/fa";
-import { FaRegHeart } from "react-icons/fa";
+import { FaInstagram, FaRegHeart } from "react-icons/fa";
 import { MdOutlineMail } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa6";
 
@@ -25,66 +24,131 @@ const Contact = () => {
     setShowPopup(true);
   };
 
+  const handleClosePopup = () => {
+    setShowPopup(false);
+    setFormData({
+      name: "",
+      email: "",
+      message: "",
+    });
+  };
+
   return (
     <div>
 
-      <div className="heading p-10 text-center ">
-        <h1 className="text-2xl text-[#C9828F] font-semibold max-[930px]:text-xl">♡ Stay Cozy</h1>
+      {/* Page Heading */}
+      <div className="p-10 text-center">
 
-        <p className="text-3xl pb-0 mb-0 text-[#4A3835] font-semibold  cursive text-5xl py-5 font-[Allura] max-[930px]:text-3xl">
-          Drop Your Message in Our Yarn Basket
+        <h1 className="text-2xl text-[#C9828F] font-semibold max-[930px]:text-xl">
+          ♡ Stay Cozy
+        </h1>
+
+        <p className="text-3xl text-[#4A3835] font-semibold py-5 font-[Allura] md:text-5xl max-[930px]:text-3xl">
+          We'd Love to Hear From You!
         </p>
-        <p className="pt-0 mt-0 text-sm leading-7 text-[#746966] ">
-          Get first peeks at new creations, exclusive discounts, and cozy
-          crochet stories — delivered with love, never spam.
+
+        <p className="text-sm leading-7 text-[#746966] max-w-2xl mx-auto">
+          Have a question about our handmade creations, a special request,
+          or simply want to say hello? Send us a little message.
+          We're always happy to connect with you!
         </p>
+
       </div>
 
-      <div className="form-container gap-10 flex flex-wrap justify-center max-[930px]:gap-5">
+      {/* Contact Section */}
+      <div className="gap-10 flex flex-wrap justify-center max-[930px]:gap-5">
+
+        {/* Contact Information */}
         <div
           style={{
             backgroundImage: `url(${assets.wallpaper_8})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
-          className="shadow-md w-96 rounded-lg p-6 mb-15 max-[930px]:w-90 max-[824px]:mb-0 max-[824px]:w-96"
+          className="shadow-md w-96 rounded-2xl p-6 mb-15 max-[930px]:w-90 max-[824px]:mb-0 max-[824px]:w-96"
         >
-          <h1 className="text-3xl font-bold text-[#4A3835]">Stay in Touch ♡</h1>
-          <p className="text-sm text-[#4A3835] mt-2">Little updates, handmade stories, and lovely things—straight from us to you. ♡</p>
 
-          <div className="flex items-start gap-3 mt-5 ">
+          <h1 className="text-3xl font-bold text-[#4A3835]">
+            Let's Connect ♡
+          </h1>
+
+          <p className="text-sm text-[#4A3835] mt-3 leading-6">
+            Every lovely connection starts with a little hello.
+            We're here to help make your CuddleLoops experience special.
+          </p>
+
+          {/* Email */}
+          <div className="flex items-start gap-3 mt-7">
+
             <MdOutlineMail className="mt-1 text-xl text-[#9F5B69]" />
+
             <div>
-              <h5 className="font-medium text-[#4A3835]">Email</h5>
+              <h5 className="font-medium text-[#4A3835]">
+                Email Us
+              </h5>
+
               <p className="text-sm text-[#746966] mt-1">
-                hello@petalandpurl.com
+                hello@cuddleloops.com
               </p>
             </div>
+
           </div>
 
-          <div className="flex items-start gap-3 mt-5">
+          {/* Brand */}
+          <div className="flex items-start gap-3 mt-6">
+
             <FaRegHeart className="mt-1 text-xl text-[#9F5B69]" />
-        
+
             <div>
-              <h5 className="font-medium text-[#4A3835]">Handcrafted in</h5>
-              <p className="text-sm text-[#746966] mt-1">Delhi, India 🇮🇳</p>
+              <h5 className="font-medium text-[#4A3835]">
+                Handmade with Love
+              </h5>
+
+              <p className="text-sm text-[#746966] mt-1">
+                Every stitch tells a little story. ♡
+              </p>
             </div>
+
           </div>
 
-          <h1 className="text-[#4A3835] font-bold text-xl pt-10">Follow Us</h1>
+          {/* Location */}
+          <div className="flex items-start gap-3 mt-6">
+
+            <span className="text-xl text-[#9F5B69]">
+              ♡
+            </span>
+
+            <div>
+              <h5 className="font-medium text-[#4A3835]">
+                Our Home
+              </h5>
+
+              <p className="text-sm text-[#746966] mt-1">
+                India 🇮🇳
+              </p>
+            </div>
+
+          </div>
+
+          {/* Social Links */}
+          <h1 className="text-[#4A3835] font-bold text-xl pt-10">
+            Follow Our Little World
+          </h1>
+
           <div className="flex items-center gap-3 mt-6">
+
             <Link
               to="#"
               aria-label="Instagram"
-              className="w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFDFC] border border-[#D8C9BE] text-[#9F5B69] text-xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#9F5B69] hover:text-white"
+              className="w-11 h-11 flex items-center justify-center rounded-full bg-white border border-[#F1E1DB] text-[#9F5B69] text-xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#9F5B69] hover:text-white"
             >
               <FaInstagram />
             </Link>
 
             <Link
-              to="#"
+              to="mailto:hello@cuddleloops.com"
               aria-label="Email"
-              className="w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFDFC] border border-[#D8C9BE] text-[#9F5B69] text-xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#9F5B69] hover:text-white"
+              className="w-11 h-11 flex items-center justify-center rounded-full bg-white border border-[#F1E1DB] text-[#9F5B69] text-xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#9F5B69] hover:text-white"
             >
               <MdOutlineMail />
             </Link>
@@ -92,30 +156,46 @@ const Contact = () => {
             <Link
               to="#"
               aria-label="WhatsApp"
-              className="w-11 h-11 flex items-center justify-center rounded-full bg-[#FFFDFC] border border-[#D8C9BE] text-[#9F5B69] text-xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#9F5B69] hover:text-white"
+              className="w-11 h-11 flex items-center justify-center rounded-full bg-white border border-[#F1E1DB] text-[#9F5B69] text-xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#9F5B69] hover:text-white"
             >
               <FaWhatsapp />
             </Link>
+
           </div>
+
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="contact-card bg-[#F8F5F0] shadow-md rounded-lg p-6 mb-15  mx-auto">
+        {/* Contact Form */}
+        <form
+          onSubmit={handleSubmit}
+          className="w-full max-w-md"
+        >
+
+          <div className="shadow-md rounded-2xl p-6 mb-15 mx-auto border border-[#F1E1DB] bg-white">
+
             <h1 className="text-3xl font-bold text-[#4A3835] max-[930px]:text-2xl">
-              Drop Your Message ♡
+              Send Us a Message ♡
             </h1>
-            <p className="text-sm text-[#C9828F] mb-5 mt-2">
-              Have a question or special request? We’d love to hear from you!
+
+            <p className="text-sm text-[#C9828F] mb-6 mt-2">
+              A question, an idea, or a special request? We're listening!
             </p>
 
-            <div className="user-input flex flex-col mb-4">
-              <label htmlFor="email" className="text-[#4A3835]">
-                Name:
+            {/* Name */}
+            <div className="flex flex-col mb-5">
+
+              <label
+                htmlFor="name"
+                className="text-sm font-medium text-[#4A3835] mb-2"
+              >
+                Your Name
               </label>
+
               <input
-                type="name"
+                type="text"
                 id="name"
                 name="name"
+                placeholder="Enter your name"
                 value={formData.name}
                 onChange={(e) =>
                   setFormData({
@@ -124,34 +204,54 @@ const Contact = () => {
                   })
                 }
                 required
-                className="bg-[#F1E8DF] p-1 rounded-sm "
+                className="bg-[#FFF9F6] border border-[#F1E1DB] p-3 rounded-lg text-[#4A3835] outline-none focus:border-[#C9828F] focus:ring-2 focus:ring-[#F5E3E6] transition"
               />
+
             </div>
 
-            <div className="user-input flex flex-col mb-4">
-              <label htmlFor="email" className="text-[#4A3835]">
-                Email:
+            {/* Email */}
+            <div className="flex flex-col mb-5">
+
+              <label
+                htmlFor="email"
+                className="text-sm font-medium text-[#4A3835] mb-2"
+              >
+                Email Address
               </label>
+
               <input
                 type="email"
                 id="email"
                 name="email"
+                placeholder="Enter your email"
                 value={formData.email}
                 onChange={(e) =>
-                  setFormData({ ...formData, email: e.target.value })
+                  setFormData({
+                    ...formData,
+                    email: e.target.value,
+                  })
                 }
                 required
-                className="bg-[#F1E8DF] p-1 rounded-sm "
+                className="bg-[#FFF9F6] border border-[#F1E1DB] p-3 rounded-lg text-[#4A3835] outline-none focus:border-[#C9828F] focus:ring-2 focus:ring-[#F5E3E6] transition"
               />
+
             </div>
 
-            <div className="user-input flex flex-col mb-4">
-              <label htmlFor="email" className="text-[#4A3835]">
-                Your Message:
+            {/* Message */}
+            <div className="flex flex-col mb-6">
+
+              <label
+                htmlFor="message"
+                className="text-sm font-medium text-[#4A3835] mb-2"
+              >
+                Your Message
               </label>
+
               <textarea
                 id="message"
                 name="message"
+                rows="5"
+                placeholder="Write your message here..."
                 value={formData.message}
                 onChange={(e) =>
                   setFormData({
@@ -160,39 +260,76 @@ const Contact = () => {
                   })
                 }
                 required
-                className="bg-[#F1E8DF] p-1 rounded-sm"
+                className="bg-[#FFF9F6] border border-[#F1E1DB] p-3 rounded-lg text-[#4A3835] outline-none resize-none focus:border-[#C9828F] focus:ring-2 focus:ring-[#F5E3E6] transition"
               />
+
             </div>
 
-            <button className="flex items-center justify-center bg-[#4A3835] text-[white] bg-no-repeat bg-center mx-2 rounded-full px-6 py-1.5 hover:bg-[#9F5B69] transition-transform duration-300 ease-out hover:-translate-y-1 border-1 border-[#BFAEA5]">
-              Send{" "}
-              <span>
-                <IoIosSend />
-              </span>
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="group flex items-center justify-center gap-2 w-full bg-[#9F5B69] text-white rounded-full px-6 py-3 font-semibold shadow-sm transition-all duration-300 hover:bg-[#854956] hover:-translate-y-0.5 hover:shadow-md"
+            >
+              Send Message
+
+              <IoIosSend className="text-xl transition-transform duration-300 group-hover:translate-x-1" />
             </button>
+
           </div>
+
         </form>
+
       </div>
 
+      {/* Success Popup */}
       {showPopup && (
-        <div
-          style={{ backgroundImage: `url(${assets.wallpaper_2})` }}
-          className="popup fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 p-10 text-center shadow-xl/20"
-        >
-          <h1 className="text-[#B84F70] text-2xl">We’ve Got Your Message! ♡</h1>
-          <p className="text-[#493139] cursive text-3xl py-10 font-[Allura]">
-            Thank you for reaching out to Petal & Purl. We’ll get back to you
-            shortly.
-          </p>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 px-4">
 
-          <button
-            onClick={() => window.location.reload()}
-            className="bg-[#4A3835] text-[white] bg-no-repeat bg-center mx-2 rounded-full px-6 py-1.5 hover:bg-[#9F5B69] transition-transform duration-300 ease-out hover:-translate-y-1 border-1 border-[#BFAEA5]"
+          <div
+            style={{
+              backgroundImage: `url(${assets.wallpaper_2})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+            }}
+            className="w-full max-w-md rounded-2xl p-10 text-center shadow-xl border border-[#F1E1DB]"
           >
-            Okay
-          </button>
+
+            <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center mx-auto mb-5">
+              <FaRegHeart className="text-3xl text-[#B84F70]" />
+            </div>
+
+            <h1 className="text-[#B84F70] text-2xl font-semibold">
+              Thank You for Reaching Out! ♡
+            </h1>
+
+            <p className="text-[#4A3835] text-3xl py-8 font-[Allura]">
+              Thank you for connecting with CuddleLoops.
+              Your message means a lot to us!
+            </p>
+
+            <button
+              onClick={handleClosePopup}
+              className="bg-[#9F5B69] text-white rounded-full px-8 py-2.5 font-medium hover:bg-[#854956] transition-all duration-300 hover:-translate-y-0.5 shadow-sm"
+            >
+              Okay ♡
+            </button>
+
+          </div>
+
         </div>
       )}
+
+      {/* Bottom Brand Message */}
+      <div className="text-center mt-8 mb-10">
+        <p className="text-[#C9828F] font-[Allura] text-3xl">
+          Little loops, lots of love. ♡
+        </p>
+
+        <p className="text-sm text-[#746966] mt-2">
+          With love, CuddleLoops
+        </p>
+      </div>
+
     </div>
   );
 };

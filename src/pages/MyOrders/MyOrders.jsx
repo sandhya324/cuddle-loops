@@ -1,5 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {
+  ArrowLeft,
+  ShoppingBag,
+  Package,
+  Heart,
+  Trash2,
+} from "lucide-react";
+
 import { assets } from "../../assets/assets";
 
 import {
@@ -50,13 +58,28 @@ const getProductImage = (item) => {
 
   if (!image) return null;
 
-  // Resolve image keys such as img_21 from imported assets
   if (typeof image === "string") {
     return assets?.[image] || image;
   }
 
   return null;
 };
+
+// Back to Dashboard Button
+function DashboardButton({ navigate }) {
+  return (
+    <button
+      onClick={() => navigate("/user-dashboard")}
+      className="group inline-flex items-center gap-2.5 px-5 py-2.5 mb-8 rounded-full bg-white border border-[#C9828F] text-[#9F5B69] font-medium text-sm shadow-sm hover:bg-[#9F5B69] hover:text-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+    >
+      <ArrowLeft
+        size={18}
+        className="transition-transform duration-300 group-hover:-translate-x-1"
+      />
+      Back to Dashboard
+    </button>
+  );
+}
 
 function MyOrders() {
   const navigate = useNavigate();
@@ -242,7 +265,8 @@ function MyOrders() {
     if (comment.length < 5) {
       setReviewErrors((prev) => ({
         ...prev,
-        [productId]: "Your review must contain at least 5 characters.",
+        [productId]:
+          "Your review must contain at least 5 characters.",
       }));
       return;
     }
@@ -309,10 +333,16 @@ function MyOrders() {
   // Loading screen
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-[#B76E79] text-lg font-medium">
-          Loading your orders...
-        </p>
+      <div className="min-h-screen px-4 py-12">
+        <div className="max-w-5xl mx-auto">
+          <DashboardButton navigate={navigate} />
+
+          <div className="flex items-center justify-center py-20">
+            <p className="text-[#9F5B69] text-lg font-medium">
+              Loading your CuddleLoops orders...
+            </p>
+          </div>
+        </div>
       </div>
     );
   }
@@ -320,20 +350,31 @@ function MyOrders() {
   // Error screen
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="bg-white rounded-2xl shadow-sm border border-[#F5E3E6] p-8 text-center max-w-md w-full">
-          <h2 className="text-xl font-semibold text-[#7B3F4A] mb-3">
-            Unable to load orders
-          </h2>
+      <div className="min-h-screen px-4 py-12">
+        <div className="max-w-5xl mx-auto">
+          <DashboardButton navigate={navigate} />
 
-          <p className="text-gray-500 mb-6">{error}</p>
+          <div className="bg-white rounded-3xl shadow-sm border border-[#F1E1DB] p-8 text-center max-w-md mx-auto">
+            <Package
+              size={42}
+              className="text-[#C9828F] mx-auto mb-4"
+            />
 
-          <button
-            onClick={loadOrders}
-            className="bg-[#B76E79] hover:bg-[#9F5965] text-white px-6 py-2.5 rounded-full transition"
-          >
-            Retry
-          </button>
+            <h2 className="text-xl font-semibold text-[#4A3835] mb-3">
+              Unable to load orders
+            </h2>
+
+            <p className="text-[#746966] mb-6">
+              {error}
+            </p>
+
+            <button
+              onClick={loadOrders}
+              className="bg-[#9F5B69] hover:bg-[#854956] text-white px-6 py-2.5 rounded-full transition"
+            >
+              Try Again
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -343,38 +384,66 @@ function MyOrders() {
   if (orders.length === 0) {
     return (
       <div className="min-h-screen px-4 sm:px-6 lg:px-10 py-12">
-        <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-[#F5E3E6] p-10 text-center">
-          <h2 className="text-2xl font-semibold text-[#7B3F4A] mb-3">
-            No Orders Yet
-          </h2>
+        <div className="max-w-5xl mx-auto">
 
-          <p className="text-gray-500 mb-6">
-            Your orders will appear here once you place an order.
-          </p>
+          <DashboardButton navigate={navigate} />
 
-          <button
-            onClick={() => navigate("/collections")}
-            className="bg-[#B76E79] hover:bg-[#9F5965] text-white px-6 py-3 rounded-full transition"
-          >
-            Explore Collection
-          </button>
+          <div className="bg-white rounded-3xl shadow-sm border border-[#F1E1DB] p-10 text-center">
+
+            <div className="w-20 h-20 rounded-full bg-[#F5E3E6] flex items-center justify-center mx-auto mb-6">
+              <ShoppingBag
+                size={36}
+                className="text-[#B84F70]"
+              />
+            </div>
+
+            <h2 className="text-2xl font-semibold text-[#4A3835] mb-3">
+              No Orders Yet ♡
+            </h2>
+
+            <p className="text-[#746966] mb-7 max-w-md mx-auto">
+              Your CuddleLoops orders will appear here once
+              you discover something special and place your
+              first order.
+            </p>
+
+            <button
+              onClick={() => navigate("/collections")}
+              className="inline-flex items-center gap-2 bg-[#9F5B69] hover:bg-[#854956] text-white px-7 py-3 rounded-full transition"
+            >
+              <ShoppingBag size={18} />
+              Explore Collections
+            </button>
+
+            <p className="text-[#C9828F] mt-8 font-medium">
+              Little loops, lots of love. ♡
+            </p>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen px-4 sm:px-6 lg:px-10 py-12 bg-[#FFFCFA]">
+    <div className="min-h-screen px-4 sm:px-6 lg:px-10 py-12">
       <div className="max-w-5xl mx-auto">
+
+        {/* Back to Dashboard */}
+        <DashboardButton navigate={navigate} />
 
         {/* Page Heading */}
         <div className="mb-8">
-          <h1 className="text-3xl font-semibold text-[#7B3F4A]">
+          <p className="text-[#C9828F] text-sm tracking-widest uppercase mb-2">
+            Your little order corner ♡
+          </p>
+
+          <h1 className="text-3xl md:text-4xl font-semibold text-[#4A3835]">
             My Orders
           </h1>
 
-          <p className="text-gray-500 mt-2">
-            Keep track of your lovely purchases.
+          <p className="text-[#746966] mt-3">
+            Keep track of your CuddleLoops purchases and see
+            where your handmade happiness is on its journey to you.
           </p>
         </div>
 
@@ -383,27 +452,28 @@ function MyOrders() {
           {orders.map((order) => (
             <div
               key={order._id}
-              className="bg-[#FFF8F4] rounded-2xl shadow-sm border border-[#F5E3E6] overflow-hidden hover:shadow-md transition-shadow duration-300"
+              className="bg-white rounded-2xl shadow-sm border border-[#F1E1DB] overflow-hidden hover:shadow-md transition-shadow duration-300"
             >
 
               {/* Order Header */}
               <div className="bg-[#F5E3E6]/60 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+
                 <div>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-[#746966]">
                     Order ID
                   </p>
 
-                  <p className="font-medium text-[#7B3F4A] break-all">
+                  <p className="font-medium text-[#4A3835] break-all">
                     #{order._id}
                   </p>
                 </div>
 
                 <div className="sm:text-right">
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-[#746966]">
                     Order Date
                   </p>
 
-                  <p className="font-medium text-[#7B3F4A]">
+                  <p className="font-medium text-[#4A3835]">
                     {new Date(order.createdAt).toLocaleDateString(
                       "en-IN",
                       {
@@ -421,11 +491,11 @@ function MyOrders() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
 
                   <div>
-                    <p className="text-sm text-gray-500 mb-1">
+                    <p className="text-sm text-[#746966] mb-1">
                       Items
                     </p>
 
-                    <p className="font-medium text-[#7B3F4A]">
+                    <p className="font-medium text-[#4A3835]">
                       {order.items?.reduce(
                         (total, item) =>
                           total + (Number(item.quantity) || 0),
@@ -436,21 +506,21 @@ function MyOrders() {
                   </div>
 
                   <div>
-                    <p className="text-sm text-gray-500 mb-1">
+                    <p className="text-sm text-[#746966] mb-1">
                       Total Amount
                     </p>
 
-                    <p className="font-semibold text-[#7B3F4A]">
+                    <p className="font-semibold text-[#4A3835]">
                       ₹{order.totalAmount}
                     </p>
                   </div>
 
                   <div>
-                    <p className="text-sm text-gray-500 mb-1">
+                    <p className="text-sm text-[#746966] mb-1">
                       Order Status
                     </p>
 
-                    <span className="inline-block px-3 py-1 rounded-full text-sm font-medium bg-[#F5E3E6] text-[#9F5965]">
+                    <span className="inline-block px-3 py-1 rounded-full text-sm font-medium bg-[#F5E3E6] text-[#9F5B69]">
                       {formatStatus(order.orderStatus)}
                     </span>
                   </div>
@@ -458,8 +528,8 @@ function MyOrders() {
                 </div>
 
                 {/* Order Items */}
-                <div className="mt-6 border-t border-[#F5E3E6] pt-5">
-                  <h3 className="text-lg font-semibold text-[#7B3F4A] mb-4">
+                <div className="mt-6 border-t border-[#F1E1DB] pt-5">
+                  <h3 className="text-lg font-semibold text-[#4A3835] mb-4">
                     Order Items
                   </h3>
 
@@ -481,7 +551,7 @@ function MyOrders() {
                       return (
                         <div
                           key={productId || index}
-                          className="bg-white rounded-xl border border-[#F5E3E6] p-4"
+                          className="bg-[#FFF9F6] rounded-xl border border-[#F1E1DB] p-4"
                         >
 
                           {/* Product information */}
@@ -494,25 +564,25 @@ function MyOrders() {
                                 <img
                                   src={productImage}
                                   alt={productName}
-                                  className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl border border-[#F5E3E6] shrink-0"
+                                  className="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl border border-[#F1E1DB] shrink-0"
                                   onError={(e) => {
                                     e.currentTarget.style.display = "none";
                                   }}
                                 />
                               ) : (
-                                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-[#FFF3F1] border border-[#F5E3E6] flex items-center justify-center shrink-0">
-                                  <span className="text-xs text-[#B76E79]">
+                                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-[#F5E3E6] border border-[#F1E1DB] flex items-center justify-center shrink-0">
+                                  <span className="text-xs text-[#9F5B69]">
                                     No image
                                   </span>
                                 </div>
                               )}
 
                               <div>
-                                <h4 className="font-semibold text-[#7B3F4A]">
+                                <h4 className="font-semibold text-[#4A3835]">
                                   {productName}
                                 </h4>
 
-                                <p className="text-sm text-gray-500 mt-1">
+                                <p className="text-sm text-[#746966] mt-1">
                                   Quantity: {item.quantity}
                                 </p>
                               </div>
@@ -523,7 +593,7 @@ function MyOrders() {
                               <div className="sm:text-right shrink-0">
 
                                 {eligibilityLoading[productId] ? (
-                                  <span className="text-sm text-gray-500">
+                                  <span className="text-sm text-[#746966]">
                                     Checking eligibility...
                                   </span>
                                 ) : alreadyReviewed ? (
@@ -540,7 +610,7 @@ function MyOrders() {
                                       onClick={() =>
                                         loadEligibility(productId)
                                       }
-                                      className="text-sm underline text-[#B76E79]"
+                                      className="text-sm underline text-[#9F5B69]"
                                     >
                                       Try again
                                     </button>
@@ -550,18 +620,18 @@ function MyOrders() {
                                     onClick={() =>
                                       handleOpenReview(productId)
                                     }
-                                    className="px-5 py-2 rounded-full bg-[#B76E79] hover:bg-[#9F5965] text-white text-sm font-medium transition"
+                                    className="px-5 py-2 rounded-full bg-[#9F5B69] hover:bg-[#854956] text-white text-sm font-medium transition"
                                   >
                                     {openReview === productId
                                       ? "Close Review"
                                       : "Write a Review"}
                                   </button>
                                 ) : productEligibility ? (
-                                  <span className="text-sm text-gray-500">
+                                  <span className="text-sm text-[#746966]">
                                     Review not available for this product.
                                   </span>
                                 ) : (
-                                  <span className="text-sm text-gray-500">
+                                  <span className="text-sm text-[#746966]">
                                     Checking review eligibility...
                                   </span>
                                 )}
@@ -573,14 +643,14 @@ function MyOrders() {
                           {/* Review Form */}
                           {openReview === productId &&
                             isEligible && (
-                              <div className="mt-5 pt-5 border-t border-[#F5E3E6]">
+                              <div className="mt-5 pt-5 border-t border-[#F1E1DB]">
 
-                                <h4 className="font-semibold text-[#7B3F4A] mb-3">
+                                <h4 className="font-semibold text-[#4A3835] mb-3">
                                   Share your experience ♡
                                 </h4>
 
                                 {/* Rating */}
-                                <p className="text-sm text-gray-600 mb-2">
+                                <p className="text-sm text-[#746966] mb-2">
                                   Your Rating
                                 </p>
 
@@ -613,7 +683,7 @@ function MyOrders() {
                                 </div>
 
                                 {/* Comment */}
-                                <label className="block text-sm text-gray-600 mb-2">
+                                <label className="block text-sm text-[#746966] mb-2">
                                   Your Review
                                 </label>
 
@@ -628,7 +698,7 @@ function MyOrders() {
                                   placeholder="Tell us what you loved about this product..."
                                   rows={4}
                                   maxLength={1000}
-                                  className="w-full border border-[#EAD2D6] rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-[#B76E79]/30 focus:border-[#B76E79] resize-none"
+                                  className="w-full border border-[#EAD2D6] rounded-xl p-3 text-sm outline-none focus:ring-2 focus:ring-[#C9828F]/30 focus:border-[#C9828F] resize-none"
                                 />
 
                                 <p className="text-xs text-gray-400 text-right mt-1">
@@ -649,7 +719,7 @@ function MyOrders() {
                                       handleSubmitReview(productId)
                                     }
                                     disabled={submitting[productId]}
-                                    className="px-6 py-2.5 rounded-full bg-[#B76E79] hover:bg-[#9F5965] disabled:opacity-60 text-white text-sm font-medium transition"
+                                    className="px-6 py-2.5 rounded-full bg-[#9F5B69] hover:bg-[#854956] disabled:opacity-60 text-white text-sm font-medium transition"
                                   >
                                     {submitting[productId]
                                       ? "Submitting..."
@@ -675,11 +745,12 @@ function MyOrders() {
               </div>
 
               {/* Order Footer */}
-              <div className="bg-white/60 border-t border-[#F5E3E6] px-6 py-4 flex justify-end">
+              <div className="bg-[#FFF9F6] border-t border-[#F1E1DB] px-6 py-4 flex justify-end">
                 <button
                   onClick={() => handleRemoveOrder(order._id)}
-                  className="px-5 py-2 rounded-full border border-[#B76E79] text-[#B76E79] hover:bg-[#B76E79] hover:text-white transition duration-300"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#C9828F] text-[#9F5B69] hover:bg-[#9F5B69] hover:text-white transition duration-300"
                 >
+                  <Trash2 size={16} />
                   Remove
                 </button>
               </div>
@@ -687,6 +758,18 @@ function MyOrders() {
             </div>
           ))}
         </div>
+
+        {/* Bottom Brand Message */}
+        <div className="text-center mt-14">
+          <p className="text-[#C9828F] font-[Allura] text-3xl">
+            Little loops, lots of love. ♡
+          </p>
+
+          <p className="text-sm text-[#746966] mt-2">
+            With love, CuddleLoops
+          </p>
+        </div>
+
       </div>
     </div>
   );

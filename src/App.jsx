@@ -38,6 +38,7 @@ import AdminOrders from "./AdminPages/AdminOrders/AdminOrders.jsx";
 import AdminCustomers from "./AdminPages/AdminCustomers/AdminCustomers.jsx"
 import RecentlyDeleted from "./AdminPages/RecentlyDeleted/RecentlyDeleted.jsx";
 import AdminReviews from "./AdminPages/AdminReviews/AdminReviews.jsx";
+import AdminInventory from "./AdminPages/AdminInventory/AdminInventory.jsx"
 
 import ProductTest from "./ProductTest";
 
@@ -115,6 +116,7 @@ const AppContent = ({
           <Route path="/admin/admin-customers" element={<AdminCustomers/>} />
           <Route path="/admin/recently-deleted" element={<RecentlyDeleted />} />
           <Route path="/admin/admin-reviews" element={<AdminReviews />} />
+          <Route path="/admin/admin-inventory" element={<AdminInventory /> } />
         </Route>
 
         {/* User routes */}

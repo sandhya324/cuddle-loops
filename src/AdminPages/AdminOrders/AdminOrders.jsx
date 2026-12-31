@@ -1,5 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { Search, Package, Clock, Truck, CheckCircle } from "lucide-react";
+
+import {
+  Search,
+  Package,
+  Clock,
+  Truck,
+  CheckCircle,
+} from "lucide-react";
 
 import { getAllOrders, updateOrderStatus } from "../../api";
 
@@ -38,10 +45,13 @@ const AdminOrders = () => {
 
       const response = await getAllOrders();
 
-      const data = Array.isArray(response) ? response : response.data || [];
+      const data = Array.isArray(response)
+        ? response
+        : response.data || [];
 
-      // Keep only valid orders
-      const validOrders = data.filter((order) => order && order._id);
+      const validOrders = data.filter(
+        (order) => order && order._id
+      );
 
       setOrders(validOrders);
     } catch (err) {
@@ -59,10 +69,14 @@ const AdminOrders = () => {
   const filteredOrders = useMemo(() => {
     return orders.filter((order) => {
       const customerName =
-        order.user?.name || order.shippingAddress?.fullName || "";
+        order.user?.name ||
+        order.shippingAddress?.fullName ||
+        "";
 
       const customerEmail =
-        order.user?.email || order.shippingAddress?.email || "";
+        order.user?.email ||
+        order.shippingAddress?.email ||
+        "";
 
       const searchTerm = search.toLowerCase();
 
@@ -71,7 +85,8 @@ const AdminOrders = () => {
         customerName.toLowerCase().includes(searchTerm) ||
         customerEmail.toLowerCase().includes(searchTerm);
 
-      const matchesStatus = filter === "All" || order.orderStatus === filter;
+      const matchesStatus =
+        filter === "All" || order.orderStatus === filter;
 
       return matchesSearch && matchesStatus;
     });
@@ -82,15 +97,19 @@ const AdminOrders = () => {
     () => ({
       total: orders.length,
 
-      pending: orders.filter((order) => order.orderStatus === "PLACED").length,
+      pending: orders.filter(
+        (order) => order.orderStatus === "PLACED"
+      ).length,
 
-      processing: orders.filter((order) => order.orderStatus === "PROCESSING")
-        .length,
+      processing: orders.filter(
+        (order) => order.orderStatus === "PROCESSING"
+      ).length,
 
-      delivered: orders.filter((order) => order.orderStatus === "DELIVERED")
-        .length,
+      delivered: orders.filter(
+        (order) => order.orderStatus === "DELIVERED"
+      ).length,
     }),
-    [orders],
+    [orders]
   );
 
   // Update order status
@@ -100,7 +119,6 @@ const AdminOrders = () => {
 
       const response = await updateOrderStatus(orderId, status);
 
-      // Update the order in the frontend
       setOrders((prevOrders) =>
         prevOrders.map((order) =>
           order._id === orderId
@@ -108,8 +126,8 @@ const AdminOrders = () => {
                 ...order,
                 orderStatus: response.order.orderStatus,
               }
-            : order,
-        ),
+            : order
+        )
       );
     } catch (error) {
       console.error("Status update error:", error.message);
@@ -147,27 +165,54 @@ const AdminOrders = () => {
 
   if (loading) {
     return (
-      <div className="ml-64 p-8 text-center text-gray-500">
-        Loading orders...
+      <div className="
+        min-h-screen ml-64
+        flex items-center justify-center
+        max-lg:ml-20
+        max-sm:ml-[68px]
+      ">
+        <p className="text-[#9F5B69] font-medium">
+          Loading orders...
+        </p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen p-6 md:p-8 ml-64">
+    <div className="
+      min-h-screen
+      ml-64 px-10 py-10
+      max-lg:ml-20 max-lg:px-6
+      max-sm:ml-[68px] max-sm:px-3 max-sm:py-6
+    ">
+
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[#783c54]">All Orders</h1>
+        <h1 className="
+          text-3xl font-semibold text-[#9F5B69]
+          max-sm:text-2xl
+        ">
+          All Orders
+        </h1>
 
-        <p className="mt-2 text-gray-500">
+        <p className="mt-2 text-sm text-[#746966]">
           Manage and track all your customer orders.
         </p>
       </div>
 
-      <div className="bg-[#fff8fa] p-10">
+      <div className="
+        bg-[#FFF9F6]
+        p-8 rounded-2xl
+        max-md:p-5
+        max-sm:p-3
+      ">
+
         {/* Error */}
         {error && (
-          <div className="mb-5 rounded-lg bg-red-50 p-3 text-red-600">
+          <div className="
+            mb-5 rounded-lg bg-red-50
+            p-3 text-sm text-red-600
+          ">
             {error}
 
             <button
@@ -180,7 +225,12 @@ const AdminOrders = () => {
         )}
 
         {/* Summary Cards */}
-        <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="
+          mb-8 grid
+          grid-cols-1 sm:grid-cols-2
+          xl:grid-cols-4
+          gap-5
+        ">
           <SummaryCard
             title="Total Orders"
             count={counts.total}
@@ -207,23 +257,47 @@ const AdminOrders = () => {
         </div>
 
         {/* Search and Filter */}
-        <div className="mb-6 flex flex-col gap-4 rounded-xl bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between">
+        <div className="
+          mb-6 flex flex-col gap-4
+          rounded-xl bg-white p-5 shadow-sm
+          md:flex-row md:items-center md:justify-between
+          max-sm:p-3
+        ">
+
           <div className="relative w-full md:max-w-md">
-            <Search size={19} className="absolute left-3 top-3 text-gray-400" />
+            <Search
+              size={19}
+              className="
+                absolute left-3 top-1/2
+                -translate-y-1/2 text-gray-400
+              "
+            />
 
             <input
               type="text"
               placeholder="Search order ID or customer..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-lg border border-pink-100 py-2.5 pl-10 pr-4 outline-none focus:border-pink-400"
+              className="
+                w-full rounded-lg
+                border border-[#F1E1DB]
+                py-2.5 pl-10 pr-4
+                outline-none text-sm
+                focus:border-[#C9828F]
+              "
             />
           </div>
 
           <select
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            className="rounded-lg border border-pink-100 bg-white px-4 py-2.5 outline-none focus:border-pink-400"
+            className="
+              w-full md:w-auto
+              rounded-lg border border-[#F1E1DB]
+              bg-white px-4 py-2.5
+              outline-none text-sm
+              focus:border-[#C9828F]
+            "
           >
             <option value="All">All Orders</option>
 
@@ -236,9 +310,18 @@ const AdminOrders = () => {
         </div>
 
         {/* Orders Table */}
-        <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
-          <table className="w-full min-w-[950px] text-left">
-            <thead className="bg-[#fff0f4] text-sm text-[#783c54]">
+        <div className="
+          overflow-x-auto w-full
+          rounded-xl bg-white shadow-sm
+        ">
+          <table className="
+            w-full min-w-[950px]
+            text-left
+          ">
+            <thead className="
+              bg-[#F5E3E6]
+              text-sm text-[#9F5B69]
+            ">
               <tr>
                 <th className="p-4">Order ID</th>
                 <th className="p-4">Customer</th>
@@ -255,7 +338,11 @@ const AdminOrders = () => {
               {filteredOrders.map((order) => (
                 <tr
                   key={order._id}
-                  className="border-b border-pink-50 text-sm hover:bg-pink-50/40"
+                  className="
+                    border-b border-[#F1E1DB]
+                    text-sm hover:bg-[#FFF9F6]
+                    transition
+                  "
                 >
                   {/* Order ID */}
                   <td className="p-4 font-medium text-gray-700">
@@ -271,7 +358,9 @@ const AdminOrders = () => {
                     </p>
 
                     <p className="text-xs text-gray-400">
-                      {order.user?.email || order.shippingAddress?.email || ""}
+                      {order.user?.email ||
+                        order.shippingAddress?.email ||
+                        ""}
                     </p>
                   </td>
 
@@ -283,8 +372,9 @@ const AdminOrders = () => {
                   {/* Items */}
                   <td className="p-4 text-gray-600">
                     {order.items?.reduce(
-                      (total, item) => total + (item.quantity || 0),
-                      0,
+                      (total, item) =>
+                        total + (item.quantity || 0),
+                      0
                     ) || 0}
                   </td>
 
@@ -305,7 +395,12 @@ const AdminOrders = () => {
                   {/* Current Status */}
                   <td className="p-4">
                     <span
-                      className={`rounded-full px-3 py-1 text-xs font-semibold ${statusStyle(order.orderStatus)}`}
+                      className={`
+                        inline-block rounded-full
+                        px-3 py-1 text-xs font-semibold
+                        whitespace-nowrap
+                        ${statusStyle(order.orderStatus)}
+                      `}
                     >
                       {formatStatus(order.orderStatus)}
                     </span>
@@ -317,12 +412,23 @@ const AdminOrders = () => {
                       value={order.orderStatus}
                       disabled={
                         updatingId === order._id ||
-                        ["DELIVERED", "CANCELLED"].includes(order.orderStatus)
+                        ["DELIVERED", "CANCELLED"].includes(
+                          order.orderStatus
+                        )
                       }
                       onChange={(e) =>
-                        handleStatusChange(order._id, e.target.value)
+                        handleStatusChange(
+                          order._id,
+                          e.target.value
+                        )
                       }
-                      className="rounded-lg border border-pink-200 bg-white px-3 py-2 text-sm outline-none focus:border-pink-400 disabled:cursor-not-allowed disabled:bg-gray-100"
+                      className="
+                        rounded-lg border border-[#F1E1DB]
+                        bg-white px-3 py-2 text-sm
+                        outline-none focus:border-[#C9828F]
+                        disabled:cursor-not-allowed
+                        disabled:bg-gray-100
+                      "
                     >
                       {statuses.map((status) => (
                         <option key={status} value={status}>
@@ -332,7 +438,9 @@ const AdminOrders = () => {
                     </select>
 
                     {updatingId === order._id && (
-                      <p className="mt-1 text-xs text-pink-500">Updating...</p>
+                      <p className="mt-1 text-xs text-[#C9828F]">
+                        Updating...
+                      </p>
                     )}
                   </td>
                 </tr>
@@ -341,7 +449,10 @@ const AdminOrders = () => {
               {/* Empty State */}
               {filteredOrders.length === 0 && (
                 <tr>
-                  <td colSpan="8" className="p-10 text-center text-gray-400">
+                  <td
+                    colSpan="8"
+                    className="p-10 text-center text-gray-400"
+                  >
                     No orders found.
                   </td>
                 </tr>
@@ -351,7 +462,7 @@ const AdminOrders = () => {
         </div>
 
         {/* Footer */}
-        <p className="mt-4 text-sm text-gray-500">
+        <p className="mt-4 text-sm text-[#746966]">
           Showing {filteredOrders.length} of {orders.length} orders
         </p>
       </div>
@@ -361,14 +472,32 @@ const AdminOrders = () => {
 
 // Summary Card Component
 const SummaryCard = ({ title, count, icon }) => (
-  <div className="flex items-center justify-between rounded-xl bg-white p-5 shadow-sm">
+  <div className="
+    flex items-center justify-between
+    rounded-xl bg-white p-5
+    shadow-sm border border-[#F1E1DB]
+    max-sm:p-4
+  ">
     <div>
-      <p className="text-sm text-gray-500">{title}</p>
+      <p className="text-sm text-[#746966]">
+        {title}
+      </p>
 
-      <h2 className="mt-2 text-2xl font-bold text-[#783c54]">{count}</h2>
+      <h2 className="
+        mt-2 text-2xl font-bold text-[#9F5B69]
+        max-sm:text-xl
+      ">
+        {count}
+      </h2>
     </div>
 
-    <div className="rounded-xl bg-pink-100 p-3 text-pink-600">{icon}</div>
+    <div className="
+      rounded-xl bg-[#F5E3E6]
+      p-3 text-[#9F5B69]
+      max-sm:p-2.5
+    ">
+      {icon}
+    </div>
   </div>
 );
 

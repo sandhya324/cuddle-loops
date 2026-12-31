@@ -67,31 +67,43 @@ const OurStory = () => {
         <div className="border-b border-dashed border-[#CFA3AA]">
           <h1 className="text-2xl text-[#C9828F] font-semibold">Our Story</h1>
 
-          <h1 className="text-[#4A3835] cursive text-5xl max-[600px]:text-3xl py-6 font-[Allura]">
-            Made by Mom,
+          <h2 className="text-[#4A3835] text-5xl max-[600px]:text-3xl py-6 font-[Allura]">
+            Little Loops, Lots of Love ♡
             <br />
-            <span className="ml-2 text-[#C9828F]">Crafted With Heart ♡</span>
-          </h1>
+            <span className="ml-2 text-[#C9828F]">
+              Welcome to CuddleLoops ♡
+            </span>
+          </h2>
 
           <p className="text-[#746966] text-lg max-[600px]:text-base">
-            Hi, I'm Ruchi - a mom who fell in love with crochet hooks and never
-            looked back.
+            Hi, I'm the creative heart behind CuddleLoops – a place where
+            creativity, yarn and love come together.
             <br />
             <br />
-            What started as a quiet evening hobby during lockdown has grown into
-            MamaLoom - a small handmade world where every creation carries
-            warmth, intention, and a whole lot of love. I crochet in the early
-            mornings before the house wakes up, in the quiet hours after dinner,
-            and in every stolen moment in between.
+            What started as a love for handmade crafts turned into a beautiful
+            little journey of creating things that make people smile. From
+            delicate crochet flowers and adorable cuddly toys to charming
+            accessories and cozy home décor, every piece is made with patience,
+            creativity and lots of love.
             <br />
             <br />
-            Each piece I make is unique. I choose every color thoughtfully, knot
-            every stitch carefully, and finish every creation knowing that
-            somewhere, someone will hold it and feel that warmth.
+            
+            I believe that handmade things hold a special kind of magic. Every
+            stitch has a little story, every color brings a little joy, and
+            every creation is made to make someone's day extra special.
+            <br />
+            <br />
+
+            At CuddleLoops, no two creations are just ordinary things. They are
+            little bundles of happiness, made stitch by stitch and designed to
+            be treasured.
+            <br />
+          
+            Thank you for being a part of our little handmade world. ♡
           </p>
 
           <p className="text-[#C9828F] cursive text-2xl max-[600px]:text-xl py-6 font-[Allura] font-semibold">
-            ~ Ruchi, MamaLoom ♡
+            ~ The CuddleLoops Family 🎀
           </p>
         </div>
 

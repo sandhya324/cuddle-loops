@@ -1,9 +1,8 @@
-
 import { useNavigate } from "react-router-dom";
 import { Heart, Trash2, ArrowLeft, ShoppingBag } from "lucide-react";
 
 import { useWishlist } from "../../Context/WishlistContext";
-import { assets } from '../../assets/assets'
+import { assets } from "../../assets/assets";
 
 function Wishlist() {
   const navigate = useNavigate();
@@ -12,22 +11,24 @@ function Wishlist() {
 
   return (
     <div className="min-h-screen px-5 py-12 md:px-10">
-
       <div className="max-w-6xl mx-auto">
 
         {/* Back to Dashboard */}
         <button
           onClick={() => navigate("/user-dashboard")}
-          className="flex items-center gap-2 text-[#9F5B69] hover:text-[#854956] transition mb-8"
+          className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white border border-[#C9828F] text-[#9F5B69] font-medium text-sm shadow-sm hover:bg-[#9F5B69] hover:text-white hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 mb-8"
         >
-          <ArrowLeft size={18} />
+          <ArrowLeft
+            size={18}
+            className="transition-transform duration-300 group-hover:-translate-x-1"
+          />
           Back to Dashboard
         </button>
 
         {/* Wishlist Heading */}
         <div className="mb-10">
           <p className="text-[#C9828F] text-sm tracking-widest uppercase mb-2">
-            Your favourites
+            A little collection of love ♡
           </p>
 
           <h1 className="text-3xl md:text-4xl font-semibold text-[#4A3835] flex items-center gap-3">
@@ -36,30 +37,31 @@ function Wishlist() {
           </h1>
 
           <p className="text-[#746966] mt-3">
-            All your favourite handmade creations in one place.
+            Keep the handmade creations you love close to your heart.
           </p>
 
           <p className="text-[#9F5B69] font-medium mt-2">
-            {wishlistItems.length} {wishlistItems.length === 1 ? "product" : "products"} saved
+            {wishlistItems.length}{" "}
+            {wishlistItems.length === 1 ? "favourite" : "favourites"} saved
           </p>
         </div>
 
         {/* Empty Wishlist */}
         {wishlistItems.length === 0 ? (
-
-          <div className="bg-white  rounded-3xl py-16 px-6 text-center shadow-sm">
+          <div className="bg-white rounded-3xl py-16 px-6 text-center shadow-sm border border-[#F1E1DB]">
 
             <div className="w-20 h-20 rounded-full bg-[#F5E3E6] flex items-center justify-center mx-auto mb-6">
               <Heart size={38} className="text-[#B84F70]" />
             </div>
 
             <h2 className="text-xl md:text-2xl font-semibold text-[#4A3835] mb-3">
-              Your wishlist is empty!
+              Your wishlist is waiting for a little love!
             </h2>
 
             <p className="text-[#746966] max-w-md mx-auto mb-7">
               You haven't saved any favourites yet. Explore our
-              handmade creations and add something you love.
+              adorable handmade creations and save the ones that
+              make you smile.
             </p>
 
             <button
@@ -71,14 +73,12 @@ function Wishlist() {
             </button>
 
           </div>
-
         ) : (
 
           /* Wishlist Products */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
 
             {wishlistItems.map((product) => (
-
               <div
                 key={product._id}
                 className="bg-white rounded-2xl border border-[#F1E1DB] p-4 shadow-sm hover:shadow-lg transition duration-300"
@@ -88,10 +88,10 @@ function Wishlist() {
                 {product.image && (
                   <div className="overflow-hidden rounded-xl mb-4">
                     <img
-  src={assets[product.image]}
-  alt={product.name}
-  className="w-full h-64 object-cover rounded-xl"
-/>
+                      src={assets[product.image]}
+                      alt={product.name}
+                      className="w-full h-64 object-cover rounded-xl"
+                    />
                   </div>
                 )}
 
@@ -129,17 +129,18 @@ function Wishlist() {
                 </button>
 
               </div>
-
             ))}
 
           </div>
-
         )}
 
-        {/* Bottom Message */}
+        {/* Bottom Brand Message */}
         <div className="text-center mt-14">
-          <p className="text-[#B0886A] font-[Allura] text-3xl">
-            Little things, lovingly looped.
+          <p className="text-[#C9828F] font-[Allura] text-3xl">
+            Little loops, lots of love. ♡
+          </p>
+          <p className="text-sm text-[#746966] mt-2">
+            With love, CuddleLoops
           </p>
         </div>
 

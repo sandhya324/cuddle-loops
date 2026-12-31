@@ -38,7 +38,7 @@ function OrderConfirmation() {
             Your order has been placed successfully.
           </p>
 
-          <p className="text-gray-500">Little things, lovingly looped.</p>
+          <p className="text-gray-500">Little loops, lots of love. ♡</p>
         </div>
 
         <hr className="my-8 text-[#9F5B69]" />

@@ -31,9 +31,25 @@ app.use(
 
 app.use(express.json());
 
+// Connect to MongoDB before handling API requests
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database connection error:", error.message);
+
+    return res.status(500).json({
+      success: false,
+      message: "Database connection failed",
+    });
+  }
+});
+
+
 // Default route
 app.get("/", (req, res) => {
-  res.send("Petal & Purl API is running");
+  res.send("Cuddle loops is running");
 });
 
 // Protected profile route
@@ -184,21 +200,16 @@ app.get("/api/orders/:id", authMiddleware, async (req, res) => {
   }
 });
 
-// ---------------- START SERVER ----------------
+// ---------------- SERVER START & VERCEL EXPORT ----------------
 
-const startServer = async () => {
-  try {
-    await connectDB();
+// Start the server locally only
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
 
-    const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
 
-    app.listen(PORT, () => {
-      console.log(`Server running on http://localhost:${PORT}`);
-    });
-  } catch (error) {
-    console.error("Server startup failed:", error.message);
-    process.exit(1);
-  }
-};
-
-startServer();
+// Export Express app for Vercel
+module.exports = app;

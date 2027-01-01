@@ -1,7 +1,6 @@
 # 🧶 Cuddle Loops
 
 ## 🌐 Live Demo
-
 Visit the live website: 
 [ Cuddle Loops ](https://cuddle-loops.vercel.app/)
 

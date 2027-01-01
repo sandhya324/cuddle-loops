@@ -1,5 +1,10 @@
 # 🧶 Cuddle Loops
 
+## 🌐 Live Demo
+
+Visit the live website: 
+[ Cuddle Loops ](https://cuddle-loops.vercel.app/)
+
 ### Little things, lovingly looped. 💗
 
 Cuddle Loops is a full-stack e-commerce web application dedicated to handmade crochet products. It provides a beautiful online shopping experience where customers can explore, discover and purchase handcrafted products.

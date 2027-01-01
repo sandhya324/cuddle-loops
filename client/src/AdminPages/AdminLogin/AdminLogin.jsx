@@ -11,13 +11,9 @@ function AdminLogin() {
     e.preventDefault();
 
     try {
-      const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-const response = await fetch(`${API_URL}/api/auth/admin/login`, {
-
-  
-
+      const response = await fetch(`${API_URL}/api/auth/admin/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

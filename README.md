@@ -1,16 +1,166 @@
-# React + Vite
+# 🧶 Cuddle Loops
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+### Little things, lovingly looped. 💗
 
-Currently, two official plugins are available:
+Cuddle Loops is a full-stack e-commerce web application dedicated to handmade crochet products. It provides a beautiful online shopping experience where customers can explore, discover and purchase handcrafted products.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The platform combines a user-friendly shopping interface with backend APIs, database management and an admin dashboard to manage products and orders.
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🛍️ Customer Features
+- Browse handmade crochet products.
+- Explore product collections and categories.
+- View product details and availability.
+- Add products to shopping cart.
+- Add products to wishlist.
+- User registration and login.
+- Manage user profile.
+- Place and manage orders.
+- Track order status.
+- View order history.
+- Secure authentication.
 
-## Expanding the Oxlint configuration
+### ⚙️ Admin Features
+- Admin dashboard.
+- Manage products and inventory.
+- Add, update and delete products.
+- Manage product stock.
+- View and manage customer orders.
+- Update order status.
+- Manage store operations.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### 🎨 UI/UX
+- Clean and modern interface.
+- Cute, feminine and handmade-inspired design.
+- Responsive layouts.
+- Reusable React components.
+- Smooth navigation.
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- React.js
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- Tailwind CSS
+- React Router
+- Lucide React
+
+**Backend**
+- Node.js
+- Express.js
+- REST APIs
+- JWT Authentication
+
+**Database**
+- MongoDB
+- Mongoose
+
+**Development Tools**
+- VS Code
+- Git & GitHub
+- Postman
+- Vite
+- npm
+
+## 📁 Project Structure
+
+```text
+cuddle-loops/
+│
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       ├── assets/
+│       └── App.jsx
+│
+├── server/
+│   ├── models/
+│   ├── routes/
+│   ├── controllers/
+│   ├── middleware/
+│   └── server.js
+│
+└── README.md
+```
+
+*Note: Adjust the folder structure above if your actual project differs.*
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sandhya324/cuddle-loops.git
+```
+
+### 2. Navigate to the project
+
+```bash
+cd cuddle-loops
+```
+
+### 3. Install frontend dependencies
+
+```bash
+cd client
+npm install
+```
+
+### 4. Start the frontend
+
+```bash
+npm run dev
+```
+
+### 5. Install backend dependencies
+
+Open another terminal:
+
+```bash
+cd cuddle-loops/server
+npm install
+```
+
+Configure the required environment variables in your backend `.env` file before starting the server.
+
+### 6. Start the backend
+
+Use the start script defined in the server's `package.json`.
+
+## 🔐 Environment Variables
+
+Create a `.env` file in the backend directory and configure the variables required by your application.
+
+For example:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
+
+Never commit your actual `.env` file or secret credentials to GitHub.
+
+## 💡 Project Purpose
+
+Cuddle Loops aims to bring handmade crochet creations into the online shopping experience through a dedicated e-commerce platform.
+
+This project also demonstrates practical full-stack development concepts, including frontend development, REST API integration, database operations, authentication, state management and admin-side functionality.
+
+## 👩‍💻 Developer
+
+Developed by **Sandhya**
+
+GitHub: https://github.com/sandhya324
+
+---
+
+⭐ If you like this project, consider giving it a star!
+
+**Cuddle Loops — Little things, lovingly looped.** 🧶💗
